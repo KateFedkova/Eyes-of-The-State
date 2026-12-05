@@ -2,8 +2,10 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
-  tags: []
+  serializedVersion: 3
+  tags:
+  - Enemy
+  - Checkpoint
   layers:
   - Default
   - TransparentFX
@@ -15,10 +17,10 @@ TagManager:
   - Player
   - Enemy
   - Interactable
-  - 
-  - 
-  - 
-  - 
+  - Pushable
+  - VisionBlocker
+  - Hazard
+  - Trigger
   - 
   - 
   - 
@@ -41,8 +43,17 @@ TagManager:
   - name: Background
     uniqueID: 731643905
     locked: 0
+  - name: Parallax
+    uniqueID: 979842191
+    locked: 0
   - name: Midground
     uniqueID: 731643906
+    locked: 0
+  - name: Level
+    uniqueID: 2119024237
+    locked: 0
+  - name: Props
+    uniqueID: 1139150643
     locked: 0
   - name: Default
     uniqueID: 0
@@ -53,3 +64,9 @@ TagManager:
   - name: Foreground
     uniqueID: 731643908
     locked: 0
+  - name: FX
+    uniqueID: 1323734693
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []
