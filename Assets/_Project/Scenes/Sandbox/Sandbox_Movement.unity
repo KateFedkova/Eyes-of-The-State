@@ -129,7 +129,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 664846433914879928, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
       propertyPath: m_Name
-      value: Player
+      value: Karl
       objectReference: {fileID: 0}
     - target: {fileID: 1011849862044577039, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
       propertyPath: m_LocalPosition.x
@@ -171,13 +171,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2018535312956159191, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
+      propertyPath: _debugLog
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4600402788184611906, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4600402788184611906, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156101978835533483, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3182824
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156101978835533483, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
+      propertyPath: m_Color.g
+      value: 0.836478
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156101978835533483, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3250941
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 664846433914879928, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1510181781}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
 --- !u!4 &214625920 stripped
 Transform:
@@ -322,7 +343,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 34
-    OrthographicSize: 8.4375
+    OrthographicSize: 5.625
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -669,7 +690,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000i
+  m_ApplyToSortingLayers: 01009c2b8f34673a02009c2b6dbe4d7e330fe6430000000003009c2b04009c2ba596e64ei
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -913,24 +934,6 @@ PolygonCollider2D:
       - {x: 32, y: 16}
       - {x: -12, y: 16}
   m_UseDelaunayMesh: 1
---- !u!1 &1510181775 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 664846433914879928, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
-  m_PrefabInstance: {fileID: 214625919}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1510181781
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1510181775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b20739391c462f4ba4c37c259f01b61, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Input.PlayerInputReader
-  _debugLog: 0
 --- !u!1 &1626549272
 GameObject:
   m_ObjectHideFlags: 0
