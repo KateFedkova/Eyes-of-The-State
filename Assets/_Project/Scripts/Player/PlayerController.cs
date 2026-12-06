@@ -22,6 +22,9 @@ namespace EyesOfTheState.Player
         /// <summary>Whether horizontal movement input is applied. Pushing will allow it too (Task 8).</summary>
         public bool CanMove => CurrentMode == PlayerMode.Normal;
 
+        /// <summary>Whether Karl may jump. Pushing, hiding and playing the violin will not allow it.</summary>
+        public bool CanJump => CurrentMode == PlayerMode.Normal;
+
         public void SetMode(PlayerMode mode)
         {
             if (mode == CurrentMode) return;

@@ -28,7 +28,7 @@ namespace EyesOfTheState.Editor
         // Painted into the separate one-way tilemap (it carries the PlatformEffector2D).
         private static readonly RectInt[] OneWayBlocks =
         {
-            new RectInt(-6, 2, 4, 1),     // one-way platform, 2 tiles above the floor, left of the steps
+            new RectInt(-6, 1, 4, 1),     // one-way platform, top surface 2 tiles above the floor (jump height 2.2)
         };
 
         [SerializeField] private Tilemap _tilemap;

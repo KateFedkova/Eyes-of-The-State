@@ -1,12 +1,13 @@
+using System;
 using EyesOfTheState.Input;
 using UnityEngine;
 
 namespace EyesOfTheState.Player
 {
     /// <summary>
-    /// Moves Karl horizontally: walk/run speed with acceleration and deceleration from
-    /// <see cref="PlayerMovementConfig"/>. Only the x velocity is written, so gravity is untouched.
-    /// Jumping is added in Task 5. Visuals live in PlayerAnimator (Task 6).
+    /// Moves Karl: walk/run with acceleration and deceleration, jumping (buffer, coyote time, variable height),
+    /// heavier gravity while falling and a capped fall speed. All numbers come from <see cref="PlayerMovementConfig"/>.
+    /// Visuals live in PlayerAnimator (Task 6).
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D), typeof(GroundSensor), typeof(PlayerController))]
@@ -14,13 +15,20 @@ namespace EyesOfTheState.Player
     {
         private const float StoppedThreshold = 0.01f;
 
+        // Upward speed above which Karl never counts as grounded. Stops the ground sensor from "landing" him on a
+        // one-way platform he is jumping up through, which would otherwise allow a second jump.
+        private const float RisingThreshold = 0.01f;
+
         [Header("References")]
         [SerializeField] private PlayerMovementConfig _config;
         [SerializeField] private PlayerInputReader _input;
 
         [Header("Debug")]
-        [Tooltip("Log input, target speed and velocity every physics step while there is input. Turn off before committing.")]
+        [Tooltip("Log jumps, landings and (while there is input) horizontal velocity. Turn off before committing.")]
         [SerializeField] private bool _debugLog;
+
+        [Tooltip("Show a text label above Karl in the Scene view with grounded / coyote / buffer / velocity.")]
+        [SerializeField] private bool _showDebugLabel = true;
 
         private Rigidbody2D _rigidbody;
         private GroundSensor _groundSensor;
@@ -29,7 +37,29 @@ namespace EyesOfTheState.Player
         private float _moveInput;
         private bool _runHeld;
 
+        private bool _jumpHeld;
+        private float _jumpBufferTimer;
+        private float _coyoteTimer;
+        private bool _isJumping;
+        private bool _jumpWasCut;
+
+        private bool _wasGrounded = true;
+        private float _lastAirborneVelocityY;
+
+        /// <summary>Raised on the physics step Karl leaves the ground by jumping.</summary>
+        public event Action Jumped;
+
+        /// <summary>Raised when Karl touches ground after being airborne, with the downward impact speed (≥ 0).</summary>
+        public event Action<float> Landed;
+
+        /// <summary>Raised together with <see cref="Landed"/> when the impact speed reaches the hard-landing threshold.
+        /// Hard landings will emit noise in Task 12.</summary>
+        public event Action HardLanded;
+
         public Vector2 Velocity => _rigidbody.linearVelocity;
+
+        /// <summary>Standing on ground (sensor hit and not moving upward).</summary>
+        public bool IsGrounded { get; private set; } = true;
 
         /// <summary>Scales top speed. Pushing, fatigue and slippery surfaces will set this later.</summary>
         public float SpeedMultiplier { get; set; } = 1f;
@@ -53,6 +83,13 @@ namespace EyesOfTheState.Player
             }
         }
 
+        private void OnEnable()
+        {
+            if (_input == null) return;
+            _input.JumpPressed += OnJumpPressed;
+            _input.JumpReleased += OnJumpReleased;
+        }
+
         private void Update()
         {
             if (!_controller.CanMove)
@@ -71,26 +108,149 @@ namespace EyesOfTheState.Player
 
         private void FixedUpdate()
         {
-            float topSpeed = (_runHeld ? _config.RunSpeed : _config.WalkSpeed) * SpeedMultiplier;
-            float targetX = _moveInput * topSpeed;
-            float currentX = _rigidbody.linearVelocityX;
+            UpdateGrounded();
+            UpdateJump();
+            UpdateGravity();
+            UpdateHorizontal();
+        }
 
-            float rate = GetRate(currentX, targetX, _groundSensor.IsGrounded);
-            _rigidbody.linearVelocityX = Mathf.MoveTowards(currentX, targetX, rate * Time.fixedDeltaTime);
-
-            if (_debugLog && _moveInput != 0f)
-            {
-                Debug.Log($"[PlayerMotor] input {_moveInput:F2}  target {targetX:F2}  velX before {currentX:F2}  " +
-                          $"after {_rigidbody.linearVelocityX:F2}  grounded {_groundSensor.IsGrounded}  " +
-                          $"mode {_controller.CurrentMode}  bodyType {_rigidbody.bodyType}  " +
-                          $"constraints {_rigidbody.constraints}  simulated {_rigidbody.simulated}", this);
-            }
+        private void OnDisable()
+        {
+            if (_input == null) return;
+            _input.JumpPressed -= OnJumpPressed;
+            _input.JumpReleased -= OnJumpReleased;
         }
 
         private void OnValidate()
         {
             if (_config == null) Debug.LogWarning($"{name}: PlayerMovementConfig not assigned.", this);
             if (_input == null) _input = GetComponent<PlayerInputReader>();
+        }
+
+        private void OnDrawGizmos()
+        {
+#if UNITY_EDITOR
+            if (!_showDebugLabel || !Application.isPlaying || _rigidbody == null) return;
+
+            string label = $"grounded {IsGrounded}\n" +
+                           $"coyote {_coyoteTimer:F2}  buffer {_jumpBufferTimer:F2}\n" +
+                           $"vel {_rigidbody.linearVelocity.x:F1}, {_rigidbody.linearVelocity.y:F1}";
+            UnityEditor.Handles.Label(transform.position + Vector3.up * 2.4f, label);
+#endif
+        }
+
+        private void OnJumpPressed()
+        {
+            _jumpHeld = true;
+            _jumpBufferTimer = _config.JumpBufferTime;
+        }
+
+        private void OnJumpReleased()
+        {
+            _jumpHeld = false;
+        }
+
+        private void UpdateGrounded()
+        {
+            float velocityY = _rigidbody.linearVelocityY;
+            IsGrounded = _groundSensor.IsGrounded && velocityY <= RisingThreshold;
+
+            if (IsGrounded)
+            {
+                _coyoteTimer = _config.CoyoteTime;
+                _isJumping = false;
+
+                if (!_wasGrounded) Land();
+            }
+            else
+            {
+                _coyoteTimer = Mathf.Max(0f, _coyoteTimer - Time.fixedDeltaTime);
+                // The collision zeroes velocity on the landing step, so remember the last airborne speed for impact.
+                _lastAirborneVelocityY = velocityY;
+            }
+
+            _wasGrounded = IsGrounded;
+        }
+
+        private void Land()
+        {
+            float impactSpeed = Mathf.Max(0f, -_lastAirborneVelocityY);
+            bool isHard = impactSpeed >= _config.HardLandingSpeed;
+
+            if (_debugLog) Debug.Log($"[PlayerMotor] Landed at {impactSpeed:F1} u/s{(isHard ? " (HARD)" : "")}", this);
+
+            Landed?.Invoke(impactSpeed);
+            if (isHard) HardLanded?.Invoke();
+        }
+
+        private void UpdateJump()
+        {
+            if (!_controller.CanJump)
+            {
+                _jumpBufferTimer = 0f;
+                return;
+            }
+
+            if (_jumpBufferTimer > 0f && _coyoteTimer > 0f)
+            {
+                _rigidbody.linearVelocityY = GetJumpSpeed();
+                _jumpBufferTimer = 0f;
+                _coyoteTimer = 0f; // no second jump until grounded again
+                _isJumping = true;
+                _jumpWasCut = false;
+                IsGrounded = false;
+                _wasGrounded = false;
+
+                if (_debugLog) Debug.Log($"[PlayerMotor] Jumped at {_rigidbody.linearVelocityY:F1} u/s", this);
+                Jumped?.Invoke();
+            }
+            else
+            {
+                _jumpBufferTimer = Mathf.Max(0f, _jumpBufferTimer - Time.fixedDeltaTime);
+            }
+
+            // Variable jump height: letting go of Jump while still rising cuts the upward speed once.
+            // Checked every step, so a quick tap that was released before the buffered jump fired is cut too.
+            if (_isJumping && !_jumpWasCut && !_jumpHeld && _rigidbody.linearVelocityY > 0f)
+            {
+                _rigidbody.linearVelocityY *= _config.JumpCutMultiplier;
+                _jumpWasCut = true;
+            }
+        }
+
+        private void UpdateGravity()
+        {
+            bool falling = !IsGrounded && _rigidbody.linearVelocityY < 0f;
+            _rigidbody.gravityScale = falling
+                ? _config.GravityScale * _config.FallGravityMultiplier
+                : _config.GravityScale;
+
+            if (_rigidbody.linearVelocityY < -_config.MaxFallSpeed)
+                _rigidbody.linearVelocityY = -_config.MaxFallSpeed;
+        }
+
+        private void UpdateHorizontal()
+        {
+            float topSpeed = (_runHeld ? _config.RunSpeed : _config.WalkSpeed) * SpeedMultiplier;
+            float targetX = _moveInput * topSpeed;
+            float currentX = _rigidbody.linearVelocityX;
+
+            float rate = GetRate(currentX, targetX, IsGrounded);
+            _rigidbody.linearVelocityX = Mathf.MoveTowards(currentX, targetX, rate * Time.fixedDeltaTime);
+
+            if (_debugLog && _moveInput != 0f)
+            {
+                Debug.Log($"[PlayerMotor] input {_moveInput:F2}  target {targetX:F2}  velX before {currentX:F2}  " +
+                          $"after {_rigidbody.linearVelocityX:F2}  grounded {IsGrounded}", this);
+            }
+        }
+
+        /// <summary>Take-off speed that reaches <see cref="PlayerMovementConfig.JumpHeight"/> under rising gravity:
+        /// v = sqrt(2 · g · h).</summary>
+        private float GetJumpSpeed()
+        {
+            float gravity = Mathf.Abs(Physics2D.gravity.y) * _config.GravityScale;
+            return Mathf.Sqrt(2f * gravity * _config.JumpHeight);
         }
 
         private float GetRate(float currentX, float targetX, bool grounded)
