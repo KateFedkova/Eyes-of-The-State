@@ -162,6 +162,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Player.PlayerMotor
   _config: {fileID: 11400000, guid: 1ea3bc453a407bd4793adbd9331c6a86, type: 2}
   _input: {fileID: 2018535312956159191}
+  _debugLog: 0
+  _showDebugLabel: 1
 --- !u!1 &7270371971757055085
 GameObject:
   m_ObjectHideFlags: 0
@@ -172,6 +174,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4600402788184611906}
   - component: {fileID: 9156101978835533483}
+  - component: {fileID: 608195570787092049}
+  - component: {fileID: 3478348570992046439}
   m_Layer: 7
   m_Name: Visual
   m_TagString: Untagged
@@ -254,6 +258,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &608195570787092049
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7270371971757055085}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 5fb711c8357e042479dbba63ad297325, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3478348570992046439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7270371971757055085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dc07cec08646404a9edea70efe1e1ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Player.PlayerAnimator
+  _motor: {fileID: 7301608953656103375}
+  _controller: {fileID: 4070017718349909335}
+  _spriteFacesRight: 1
 --- !u!1 &8448362443135360095
 GameObject:
   m_ObjectHideFlags: 0

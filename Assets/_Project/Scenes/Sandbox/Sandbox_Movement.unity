@@ -175,29 +175,13 @@ PrefabInstance:
       propertyPath: _debugLog
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4600402788184611906, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4600402788184611906, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.8
+    - target: {fileID: 4070017718349909335, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
+      propertyPath: _debugLog
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7301608953656103375, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
       propertyPath: _debugLog
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156101978835533483, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
-      propertyPath: m_Color.b
-      value: 0.3182824
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156101978835533483, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
-      propertyPath: m_Color.g
-      value: 0.836478
-      objectReference: {fileID: 0}
-    - target: {fileID: 9156101978835533483, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
-      propertyPath: m_Color.r
-      value: 0.3250941
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
