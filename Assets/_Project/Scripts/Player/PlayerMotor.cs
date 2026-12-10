@@ -101,9 +101,9 @@ namespace EyesOfTheState.Player
 
             float x = _input.Move.x;
             _moveInput = Mathf.Abs(x) < _config.InputDeadZone ? 0f : Mathf.Clamp(x, -1f, 1f);
-            _runHeld = _input.RunHeld;
+            _runHeld = _input.RunHeld && _controller.CanRun;
 
-            if (_moveInput != 0f) FacingDirection = _moveInput > 0f ? 1 : -1;
+            if (_moveInput != 0f && _controller.CanTurn) FacingDirection = _moveInput > 0f ? 1 : -1;
         }
 
         private void FixedUpdate()
@@ -137,6 +137,13 @@ namespace EyesOfTheState.Player
                            $"vel {_rigidbody.linearVelocity.x:F1}, {_rigidbody.linearVelocity.y:F1}";
             UnityEditor.Handles.Label(transform.position + Vector3.up * 2.4f, label);
 #endif
+        }
+
+        /// <summary>Turns Karl to face a world X position, e.g. the box he just grabbed.</summary>
+        public void FaceTowards(float worldX)
+        {
+            float deltaX = worldX - transform.position.x;
+            if (Mathf.Abs(deltaX) > StoppedThreshold) FacingDirection = deltaX > 0f ? 1 : -1;
         }
 
         private void OnJumpPressed()

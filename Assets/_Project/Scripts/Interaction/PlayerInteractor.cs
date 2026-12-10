@@ -20,6 +20,9 @@ namespace EyesOfTheState.Interaction
         [SerializeField] private PlayerInputReader _input;
         [SerializeField] private PlayerController _controller;
 
+        [Tooltip("Optional. Needed for Karl to grab boxes.")]
+        [SerializeField] private PlayerPusher _pusher;
+
         [Header("Detection")]
         [Tooltip("Layers scanned for interactables. Normally only Interactable.")]
         [SerializeField] private LayerMask _interactableLayers;
@@ -35,6 +38,7 @@ namespace EyesOfTheState.Interaction
         private readonly Dictionary<Collider2D, IInteractable> _lookup = new();
 
         private ContactFilter2D _filter;
+        private bool _isTargetLocked;
 
         /// <summary>Raised when the closest usable interactable changes. Null means "nothing in reach".</summary>
         public event Action<IInteractable> TargetChanged;
@@ -46,6 +50,9 @@ namespace EyesOfTheState.Interaction
 
         /// <summary>Lets interactables change Karl's mode (e.g. Pushing, Hiding).</summary>
         public PlayerController Controller => _controller;
+
+        /// <summary>Karl's box handler, or null if this interactor can't push.</summary>
+        public PlayerPusher Pusher => _pusher;
 
         private Vector2 ScanOrigin => (Vector2)transform.position + _config.Offset;
 
@@ -59,6 +66,9 @@ namespace EyesOfTheState.Interaction
 
         private void Update()
         {
+            // A locked target (the box Karl is holding) stays selected until UnlockTarget, wherever it is.
+            if (_isTargetLocked) return;
+
             FindClosestTarget(out IInteractable target, out Collider2D targetCollider);
             SetTarget(target, targetCollider);
         }
@@ -66,6 +76,7 @@ namespace EyesOfTheState.Interaction
         private void OnDisable()
         {
             _input.InteractPressed -= OnInteractPressed;
+            _isTargetLocked = false;
             SetTarget(null, null);
             _lookup.Clear();
         }
@@ -90,6 +101,19 @@ namespace EyesOfTheState.Interaction
             {
                 Gizmos.DrawLine(origin, CurrentTargetCollider.bounds.center);
             }
+        }
+
+        /// <summary>Keeps <paramref name="target"/> selected (and its prompt shown) regardless of distance, e.g. the
+        /// box Karl is holding so "[E] Release" stays on it. Call <see cref="UnlockTarget"/> to scan again.</summary>
+        public void LockTarget(IInteractable target, Collider2D targetCollider)
+        {
+            _isTargetLocked = true;
+            SetTarget(target, targetCollider);
+        }
+
+        public void UnlockTarget()
+        {
+            _isTargetLocked = false;
         }
 
         private void FindClosestTarget(out IInteractable best, out Collider2D bestCollider)
