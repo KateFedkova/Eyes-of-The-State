@@ -25,6 +25,9 @@ namespace EyesOfTheState.Player
         /// <summary>Whether Karl may jump. Pushing, hiding and playing the violin will not allow it.</summary>
         public bool CanJump => CurrentMode == PlayerMode.Normal;
 
+        /// <summary>Whether Karl may use interactables. Pushing (release) and Hiding (exit) will allow it later.</summary>
+        public bool CanInteract => CurrentMode == PlayerMode.Normal;
+
         public void SetMode(PlayerMode mode)
         {
             if (mode == CurrentMode) return;
