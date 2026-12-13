@@ -240,7 +240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Stealth.PlayerVisibility
   _config: {fileID: 11400000, guid: b077e4e0553ee4943947d9fdee4cf6c2, type: 2}
-  _showDebugLabel: 1
+  _showDebugLabel: 0
 --- !u!114 &2478444355643711284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,7 +258,7 @@ MonoBehaviour:
   _visibility: {fileID: 7798539278522959473}
   _interactor: {fileID: 8829902724147001853}
   _bodyCollider: {fileID: 3137799950221599308}
-  _debugLog: 1
+  _debugLog: 0
 --- !u!114 &7830327178236364256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,7 +272,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Stealth.PlayerNoise
   _config: {fileID: 11400000, guid: b077e4e0553ee4943947d9fdee4cf6c2, type: 2}
-  _drawNoise: 1
+  _drawNoise: 0
+  _debugLog: 0
 --- !u!1 &7270371971757055085
 GameObject:
   m_ObjectHideFlags: 0

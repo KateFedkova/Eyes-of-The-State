@@ -285,7 +285,7 @@ MonoBehaviour:
   _groundSensor: {fileID: 5525350628213370002}
   _grabPrompt: Grab
   _releasePrompt: Release
-  _debugLog: 1
+  _debugLog: 0
 --- !u!114 &5176124059727347052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -299,4 +299,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Stealth.ImpactNoise
   _config: {fileID: 11400000, guid: b077e4e0553ee4943947d9fdee4cf6c2, type: 2}
-  _drawNoise: 1
+  _drawNoise: 0

@@ -176,7 +176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 561c6320481c49a4aac6fe20383f367e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Enemies.HearingSensor
-  _debugLog: 1
+  _debugLog: 0
 --- !u!1 &3178423136392147096
 GameObject:
   m_ObjectHideFlags: 0
