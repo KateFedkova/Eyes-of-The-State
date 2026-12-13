@@ -13,4 +13,13 @@ MonoBehaviour:
   m_Name: KarlStealthConfig
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Stealth.StealthConfig
   _crouchVisibility: 0.5
+  _shadowVisibility: 0.4
   _seenMemory: 0.2
+  _listenerLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  _runNoiseRadius: 5
+  _footstepInterval: 0.35
+  _landingNoiseRadius: 7
+  _impactNoiseRadius: 8
+  _impactNoiseCooldown: 0.5

@@ -8,7 +8,8 @@ namespace EyesOfTheState.Enemies
     /// <summary>
     /// The guard's state machine. Every frame: scan with the <see cref="VisionSensor"/>, feed the
     /// <see cref="SuspicionMeter"/>, then tick the current state. Owns the state objects and is the only place that
-    /// switches states (<see cref="ChangeState"/>). States: Patrol, Chase, Search, Return (Investigate in Task 12).
+    /// switches states (<see cref="ChangeState"/>). States: Patrol, Investigate, Chase, Search, Return.
+    /// Noises arrive through the <see cref="HearingSensor"/> and <see cref="HearNoise"/>.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(EnemyMotor), typeof(VisionSensor))]
@@ -44,6 +45,7 @@ namespace EyesOfTheState.Enemies
         public bool DebugLog => _debugLog;
 
         public PatrolState PatrolState { get; private set; }
+        public InvestigateState InvestigateState { get; private set; }
         public ChaseState ChaseState { get; private set; }
         public SearchState SearchState { get; private set; }
         public ReturnState ReturnState { get; private set; }
@@ -72,6 +74,7 @@ namespace EyesOfTheState.Enemies
 
             _suspicion = new SuspicionMeter(_config);
             PatrolState = new PatrolState(this);
+            InvestigateState = new InvestigateState(this);
             ChaseState = new ChaseState(this);
             SearchState = new SearchState(this);
             ReturnState = new ReturnState(this);
@@ -127,6 +130,11 @@ namespace EyesOfTheState.Enemies
                 Gizmos.color = Color.yellow;
                 Gizmos.DrawLine(position, PatrolState.TargetPoint);
             }
+            else if (CurrentState == InvestigateState)
+            {
+                Gizmos.color = new Color(1f, 0.85f, 0.1f);
+                Gizmos.DrawLine(position, new Vector3(InvestigateState.TargetX, position.y, position.z));
+            }
             else if (CurrentState == ChaseState)
             {
                 Gizmos.color = Color.red;
@@ -154,6 +162,20 @@ namespace EyesOfTheState.Enemies
             if (_debugLog) Debug.Log($"{name}: state → {next.GetType().Name}", this);
             CurrentState.Enter();
             StateChanged?.Invoke(CurrentState);
+        }
+
+        /// <summary>
+        /// A noise was heard at <paramref name="position"/>. Patrolling, returning or already investigating guards go
+        /// to check it (a newer noise moves the target). Chasing or searching guards are busy and ignore it.
+        /// Returns true if the guard reacted.
+        /// </summary>
+        public bool HearNoise(Vector2 position)
+        {
+            if (!enabled || CurrentState == null || CurrentState == ChaseState || CurrentState == SearchState) return false;
+
+            InvestigateState.SetTarget(position);
+            ChangeState(InvestigateState);
+            return true;
         }
 
         private void OnAlertLevelChanged(AlertLevel level)

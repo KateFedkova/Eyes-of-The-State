@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 3750492830988104522}
   - component: {fileID: 7798539278522959473}
   - component: {fileID: 2478444355643711284}
+  - component: {fileID: 7830327178236364256}
   m_Layer: 7
   m_Name: Karl
   m_TagString: Untagged
@@ -258,6 +259,20 @@ MonoBehaviour:
   _interactor: {fileID: 8829902724147001853}
   _bodyCollider: {fileID: 3137799950221599308}
   _debugLog: 1
+--- !u!114 &7830327178236364256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664846433914879928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 287b0a078fa472343bdc14e1e9ce79b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Stealth.PlayerNoise
+  _config: {fileID: 11400000, guid: b077e4e0553ee4943947d9fdee4cf6c2, type: 2}
+  _drawNoise: 1
 --- !u!1 &7270371971757055085
 GameObject:
   m_ObjectHideFlags: 0

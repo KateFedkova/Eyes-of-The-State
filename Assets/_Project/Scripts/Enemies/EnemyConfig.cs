@@ -3,7 +3,7 @@ using UnityEngine;
 namespace EyesOfTheState.Enemies
 {
     /// <summary>
-    /// Tunable values for a guard: movement, patrol, vision, suspicion, chase and search. Hearing comes in Task 12.
+    /// Tunable values for a guard: movement, patrol, vision, suspicion, chase, search, hearing and investigating.
     /// Create a second asset for a different guard type (e.g. a slow, sleepy sentry).
     /// </summary>
     [CreateAssetMenu(menuName = "Eyes of the State/Configs/Enemy Config", fileName = "EnemyConfig")]
@@ -63,6 +63,13 @@ namespace EyesOfTheState.Enemies
         [Tooltip("Seconds between turns while looking around during a search.")]
         [SerializeField, Min(0.1f)] private float _lookAroundInterval = 1f;
 
+        [Header("Hearing and investigating")]
+        [Tooltip("1 = hears noises across their full radius, 0.5 = only within half of it, 0 = deaf.")]
+        [SerializeField, Range(0f, 1f)] private float _hearingSensitivity = 1f;
+
+        [Tooltip("Seconds the guard looks around at a noise before going back to his route.")]
+        [SerializeField, Min(0f)] private float _investigateDuration = 3f;
+
         [Header("Ledge and wall checks")]
         [Tooltip("How far in front of the collider's edge the ledge ray starts, in units.")]
         [SerializeField, Min(0f)] private float _ledgeCheckAhead = 0.25f;
@@ -89,6 +96,8 @@ namespace EyesOfTheState.Enemies
         public float LoseSightTime => _loseSightTime;
         public float SearchDuration => _searchDuration;
         public float LookAroundInterval => _lookAroundInterval;
+        public float HearingSensitivity => _hearingSensitivity;
+        public float InvestigateDuration => _investigateDuration;
         public float LedgeCheckAhead => _ledgeCheckAhead;
         public float LedgeCheckDepth => _ledgeCheckDepth;
         public float WallCheckDistance => _wallCheckDistance;

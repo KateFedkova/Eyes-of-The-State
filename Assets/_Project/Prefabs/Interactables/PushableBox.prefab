@@ -92,6 +92,7 @@ GameObject:
   - component: {fileID: 4777737044383680099}
   - component: {fileID: 5525350628213370002}
   - component: {fileID: 231730905826467292}
+  - component: {fileID: 5176124059727347052}
   m_Layer: 10
   m_Name: PushableBox
   m_TagString: Untagged
@@ -285,3 +286,17 @@ MonoBehaviour:
   _grabPrompt: Grab
   _releasePrompt: Release
   _debugLog: 1
+--- !u!114 &5176124059727347052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6995411936065973953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70fe5505409847c419840c2153d1bb84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Stealth.ImpactNoise
+  _config: {fileID: 11400000, guid: b077e4e0553ee4943947d9fdee4cf6c2, type: 2}
+  _drawNoise: 1

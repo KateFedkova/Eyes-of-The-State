@@ -1,7 +1,8 @@
 namespace EyesOfTheState.Stealth
 {
-    /// <summary>What made a noise. Guards may react differently per type (violin = investigate, not chase).
-    /// Emitting noise arrives in Task 12; boxes already expose an impact hook for <see cref="ObjectImpact"/>.</summary>
+    /// <summary>What made a noise (see <see cref="NoiseEvent"/>). For now every type makes a guard investigate, never
+    /// chase. Emitted by PlayerNoise (Footstep, Landing) and ImpactNoise (ObjectImpact); Violin and Mechanism come
+    /// in later tasks.</summary>
     public enum NoiseType
     {
         Footstep,
