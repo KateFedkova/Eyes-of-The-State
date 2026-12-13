@@ -5,6 +5,7 @@ namespace EyesOfTheState.Enemies.States
     /// <summary>
     /// Walk to the current waypoint, stand there, turn towards the next one halfway through the wait, then walk on.
     /// A ledge or wall in the way counts as reaching the waypoint, so a badly placed point can't make the guard fall.
+    /// Suspicious: stops and looks towards where Karl was seen. Alerted and seeing Karl: switches to Chase.
     /// </summary>
     public sealed class PatrolState : IEnemyState
     {
@@ -33,6 +34,21 @@ namespace EyesOfTheState.Enemies.States
         public void Tick(float deltaTime)
         {
             EnemyMotor motor = _brain.Motor;
+
+            if (_brain.ShouldChase)
+            {
+                _brain.ChangeState(_brain.ChaseState);
+                return;
+            }
+
+            // "?": stop and stare at where Karl was until the meter drains (or fills up and he chases).
+            if (_brain.AlertLevel != AlertLevel.Unaware)
+            {
+                motor.Stop();
+                float toLastSeen = _brain.Vision.LastSeenPosition.x - motor.Position.x;
+                if (Mathf.Abs(toLastSeen) > _brain.Config.ArriveDistance) motor.Face(toLastSeen > 0f ? 1 : -1);
+                return;
+            }
 
             if (_isWaiting)
             {

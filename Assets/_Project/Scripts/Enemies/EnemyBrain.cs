@@ -1,16 +1,17 @@
 using System;
+using EyesOfTheState.Core.Events;
 using EyesOfTheState.Enemies.States;
 using UnityEngine;
 
 namespace EyesOfTheState.Enemies
 {
     /// <summary>
-    /// The guard's state machine. Owns the state objects, ticks the current one every frame and is the only place
-    /// that switches states (<see cref="ChangeState"/>). Only Patrol exists for now; Chase/Search/Return come in
-    /// Task 11, Investigate in Task 12.
+    /// The guard's state machine. Every frame: scan with the <see cref="VisionSensor"/>, feed the
+    /// <see cref="SuspicionMeter"/>, then tick the current state. Owns the state objects and is the only place that
+    /// switches states (<see cref="ChangeState"/>). States: Patrol, Chase, Search, Return (Investigate in Task 12).
     /// </summary>
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(EnemyMotor))]
+    [RequireComponent(typeof(EnemyMotor), typeof(VisionSensor))]
     public sealed class EnemyBrain : MonoBehaviour
     {
         [Header("References")]
@@ -19,23 +20,48 @@ namespace EyesOfTheState.Enemies
         [Tooltip("Scene object whose children are the waypoints. Assign on the guard in the scene, not in the prefab.")]
         [SerializeField] private PatrolRoute _patrolRoute;
 
+        [Header("Events (optional)")]
+        [Tooltip("Raised when this guard's alert level changes (music, UI). Asset: ScriptableObjects/Events/AlertLevelChanged.")]
+        [SerializeField] private AlertLevelEventChannel _alertLevelChanged;
+
         [Header("Debug")]
-        [Tooltip("Log state changes and patrol decisions to the Console.")]
+        [Tooltip("Log state changes, alert level changes and patrol decisions to the Console.")]
         [SerializeField] private bool _debugLog;
 
-        private PatrolState _patrolState;
+        private SuspicionMeter _suspicion;
+
+        /// <summary>Local event for components on this guard (AlertIndicator). Cross-system listeners use the
+        /// AlertLevelChanged event channel instead.</summary>
+        public event Action<AlertLevel> AlertLevelChanged;
 
         public event Action<IEnemyState> StateChanged;
 
         public EnemyMotor Motor { get; private set; }
+        public VisionSensor Vision { get; private set; }
         public EnemyConfig Config => _config;
         public PatrolRoute PatrolRoute => _patrolRoute;
         public IEnemyState CurrentState { get; private set; }
         public bool DebugLog => _debugLog;
 
+        public PatrolState PatrolState { get; private set; }
+        public ChaseState ChaseState { get; private set; }
+        public SearchState SearchState { get; private set; }
+        public ReturnState ReturnState { get; private set; }
+
+        public AlertLevel AlertLevel => _suspicion != null ? _suspicion.Level : AlertLevel.Unaware;
+
+        /// <summary>0..1, for debugging and UI.</summary>
+        public float Suspicion => _suspicion != null ? _suspicion.Value : 0f;
+
+        /// <summary>True when a state should switch to Chase: fully alerted and Karl is in sight right now.</summary>
+        public bool ShouldChase => AlertLevel == AlertLevel.Alerted && Vision.CanSeePlayer;
+
+        public bool IsChasing => CurrentState == ChaseState;
+
         private void Awake()
         {
             Motor = GetComponent<EnemyMotor>();
+            Vision = GetComponent<VisionSensor>();
 
             if (_config == null || _patrolRoute == null)
             {
@@ -44,7 +70,16 @@ namespace EyesOfTheState.Enemies
                 return;
             }
 
-            _patrolState = new PatrolState(this);
+            _suspicion = new SuspicionMeter(_config);
+            PatrolState = new PatrolState(this);
+            ChaseState = new ChaseState(this);
+            SearchState = new SearchState(this);
+            ReturnState = new ReturnState(this);
+        }
+
+        private void OnEnable()
+        {
+            if (_suspicion != null) _suspicion.LevelChanged += OnAlertLevelChanged;
         }
 
         private void Start()
@@ -57,16 +92,20 @@ namespace EyesOfTheState.Enemies
                 return;
             }
 
-            ChangeState(_patrolState);
+            ChangeState(PatrolState);
         }
 
         private void Update()
         {
-            CurrentState?.Tick(Time.deltaTime);
+            float deltaTime = Time.deltaTime;
+            Vision.Scan();
+            _suspicion.Tick(deltaTime, Vision.CanSeePlayer, Vision.Closeness);
+            CurrentState?.Tick(deltaTime);
         }
 
         private void OnDisable()
         {
+            if (_suspicion != null) _suspicion.LevelChanged -= OnAlertLevelChanged;
             if (Motor != null) Motor.Stop();
         }
 
@@ -77,11 +116,29 @@ namespace EyesOfTheState.Enemies
 
         private void OnDrawGizmosSelected()
         {
-            if (!Application.isPlaying || CurrentState != _patrolState || _patrolState == null) return;
+            if (!Application.isPlaying || CurrentState == null) return;
 
-            // Line to the waypoint the guard is heading for.
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawLine(transform.position, _patrolState.TargetPoint);
+            Vector3 position = transform.position;
+            if (CurrentState == PatrolState)
+            {
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawLine(position, PatrolState.TargetPoint);
+            }
+            else if (CurrentState == ChaseState)
+            {
+                Gizmos.color = Color.red;
+                Gizmos.DrawLine(position, Vision.LastSeenPosition);
+            }
+            else if (CurrentState == SearchState)
+            {
+                Gizmos.color = new Color(1f, 0.5f, 0f);
+                Gizmos.DrawLine(position, new Vector3(SearchState.TargetX, position.y, position.z));
+            }
+            else if (CurrentState == ReturnState)
+            {
+                Gizmos.color = Color.cyan;
+                Gizmos.DrawLine(position, new Vector3(ReturnState.TargetX, position.y, position.z));
+            }
         }
 
         /// <summary>Exit the current state and enter <paramref name="next"/>. The only way to switch states.</summary>
@@ -94,6 +151,13 @@ namespace EyesOfTheState.Enemies
             if (_debugLog) Debug.Log($"{name}: state → {next.GetType().Name}", this);
             CurrentState.Enter();
             StateChanged?.Invoke(CurrentState);
+        }
+
+        private void OnAlertLevelChanged(AlertLevel level)
+        {
+            if (_debugLog) Debug.Log($"{name}: alert level → {level}", this);
+            AlertLevelChanged?.Invoke(level);
+            if (_alertLevelChanged != null) _alertLevelChanged.Raise(level);
         }
     }
 }
