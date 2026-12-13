@@ -46,6 +46,9 @@ namespace EyesOfTheState.Player
         private bool _wasGrounded = true;
         private float _lastAirborneVelocityY;
 
+        // Velocity of the moving platform Karl stands on (zero on static ground or in the air).
+        private Vector2 _groundVelocity;
+
         /// <summary>Raised on the physics step Karl leaves the ground by jumping.</summary>
         public event Action Jumped;
 
@@ -58,6 +61,10 @@ namespace EyesOfTheState.Player
 
         public Vector2 Velocity => _rigidbody.linearVelocity;
 
+        /// <summary>Velocity relative to the ground Karl stands on: zero while he stands still on a moving platform.
+        /// Use this for animation and footstep noise.</summary>
+        public Vector2 LocalVelocity => _rigidbody.linearVelocity - _groundVelocity;
+
         /// <summary>Standing on ground (sensor hit and not moving upward).</summary>
         public bool IsGrounded { get; private set; } = true;
 
@@ -65,7 +72,7 @@ namespace EyesOfTheState.Player
         public float SpeedMultiplier { get; set; } = 1f;
 
         /// <summary>True while Run is held and Karl is actually moving. Used for noise later.</summary>
-        public bool IsRunning => _runHeld && Mathf.Abs(_rigidbody.linearVelocityX) > StoppedThreshold;
+        public bool IsRunning => _runHeld && Mathf.Abs(LocalVelocity.x) > StoppedThreshold;
 
         /// <summary>1 = facing right, -1 = facing left. Keeps the last direction when there is no input.</summary>
         public int FacingDirection { get; private set; } = 1;
@@ -110,6 +117,7 @@ namespace EyesOfTheState.Player
         {
             UpdateGrounded();
             UpdateJump();
+            FollowGroundDown();
             UpdateGravity();
             UpdateHorizontal();
         }
@@ -160,7 +168,11 @@ namespace EyesOfTheState.Player
         private void UpdateGrounded()
         {
             float velocityY = _rigidbody.linearVelocityY;
-            IsGrounded = _groundSensor.IsGrounded && velocityY <= RisingThreshold;
+            Vector2 groundVelocity = _groundSensor.IsGrounded ? _groundSensor.GroundVelocity : Vector2.zero;
+
+            // Compare against the ground's own vertical speed, so Karl still counts as grounded on a rising lift.
+            IsGrounded = _groundSensor.IsGrounded && velocityY - groundVelocity.y <= RisingThreshold;
+            _groundVelocity = IsGrounded ? groundVelocity : Vector2.zero;
 
             if (IsGrounded)
             {
@@ -200,7 +212,9 @@ namespace EyesOfTheState.Player
 
             if (_jumpBufferTimer > 0f && _coyoteTimer > 0f)
             {
-                _rigidbody.linearVelocityY = GetJumpSpeed();
+                // Jumping off a rising lift keeps its upward speed; a falling one doesn't drag the jump down.
+                _rigidbody.linearVelocityY = GetJumpSpeed() + Mathf.Max(0f, _groundVelocity.y);
+                _groundVelocity = Vector2.zero;
                 _jumpBufferTimer = 0f;
                 _coyoteTimer = 0f; // no second jump until grounded again
                 _isJumping = true;
@@ -225,6 +239,15 @@ namespace EyesOfTheState.Player
             }
         }
 
+        /// <summary>On a descending platform, sink with it instead of briefly falling (which would flicker grounded
+        /// and trigger landings every few steps). Rising platforms push Karl up through the collision anyway.</summary>
+        private void FollowGroundDown()
+        {
+            if (!IsGrounded || _groundVelocity.y >= 0f) return;
+
+            if (_rigidbody.linearVelocityY > _groundVelocity.y) _rigidbody.linearVelocityY = _groundVelocity.y;
+        }
+
         private void UpdateGravity()
         {
             bool falling = !IsGrounded && _rigidbody.linearVelocityY < 0f;
@@ -240,10 +263,13 @@ namespace EyesOfTheState.Player
         {
             float topSpeed = (_runHeld ? _config.RunSpeed : _config.WalkSpeed) * SpeedMultiplier;
             float targetX = _moveInput * topSpeed;
-            float currentX = _rigidbody.linearVelocityX;
+
+            // Work relative to the ground so a moving platform carries Karl and walking on it feels normal.
+            float groundX = _groundVelocity.x;
+            float currentX = _rigidbody.linearVelocityX - groundX;
 
             float rate = GetRate(currentX, targetX, IsGrounded);
-            _rigidbody.linearVelocityX = Mathf.MoveTowards(currentX, targetX, rate * Time.fixedDeltaTime);
+            _rigidbody.linearVelocityX = groundX + Mathf.MoveTowards(currentX, targetX, rate * Time.fixedDeltaTime);
 
             if (_debugLog && _moveInput != 0f)
             {

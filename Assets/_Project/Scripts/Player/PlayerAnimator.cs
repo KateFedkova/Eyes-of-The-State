@@ -49,7 +49,8 @@ namespace EyesOfTheState.Player
 
         private void Update()
         {
-            Vector2 velocity = _motor.Velocity;
+            // Relative to the ground, so Karl idles (not walks) while standing on a moving platform.
+            Vector2 velocity = _motor.LocalVelocity;
 
             _animator.SetFloat(SpeedXHash, Mathf.Abs(velocity.x));
             _animator.SetBool(IsRunningHash, _motor.IsRunning);

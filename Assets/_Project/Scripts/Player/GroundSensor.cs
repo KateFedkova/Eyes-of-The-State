@@ -32,6 +32,10 @@ namespace EyesOfTheState.Player
 
         public bool IsGrounded { get; private set; }
 
+        /// <summary>Velocity of the moving ground underneath (a kinematic platform, door or machine), zero on static
+        /// ground. <see cref="PlayerMotor"/> adds it so Karl rides moving platforms.</summary>
+        public Vector2 GroundVelocity { get; private set; }
+
         private void Awake()
         {
             if (_bodyCollider == null)
@@ -50,6 +54,7 @@ namespace EyesOfTheState.Player
             GetBox(out Vector2 origin, out Vector2 size);
             int count = Physics2D.BoxCast(origin, size, 0f, Vector2.down, _filter, _hits, _castDistance);
             IsGrounded = count > 0;
+            GroundVelocity = GetGroundVelocity(count);
         }
 
         private void OnValidate()
@@ -68,6 +73,18 @@ namespace EyesOfTheState.Player
             // Draw the full swept area: start box plus cast distance.
             Vector2 sweptCenter = origin + Vector2.down * (_castDistance * 0.5f);
             Gizmos.DrawWireCube(sweptCenter, new Vector2(size.x, size.y + _castDistance));
+        }
+
+        private Vector2 GetGroundVelocity(int hitCount)
+        {
+            // Only kinematic bodies carry Karl. Dynamic bodies (boxes) are frozen while parked anyway.
+            for (int i = 0; i < hitCount; i++)
+            {
+                Rigidbody2D body = _hits[i].rigidbody;
+                if (body != null && body.bodyType == RigidbodyType2D.Kinematic) return body.linearVelocity;
+            }
+
+            return Vector2.zero;
         }
 
         private void GetBox(out Vector2 origin, out Vector2 size)
