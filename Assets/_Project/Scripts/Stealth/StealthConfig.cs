@@ -14,8 +14,8 @@ namespace EyesOfTheState.Stealth
         [SerializeField, Range(0.05f, 1f)] private float _crouchVisibility = 0.5f;
 
         [Header("Being seen")]
-        [Tooltip("Karl counts as 'seen' for this many seconds after a guard last saw him. Stops hiding while in " +
-                 "a guard's view; a small value only bridges single frames.")]
+        [Tooltip("Karl counts as 'seen' for this many seconds after a guard last saw him. Stops hiding while an " +
+                 "alerted guard watches him; a small value only bridges single frames.")]
         [SerializeField, Min(0.01f)] private float _seenMemory = 0.2f;
 
         public float CrouchVisibility => _crouchVisibility;

@@ -1,10 +1,12 @@
 using EyesOfTheState.Core.Events;
+using EyesOfTheState.Stealth;
 using UnityEngine;
 
 namespace EyesOfTheState.Enemies
 {
     /// <summary>
     /// Trigger child of the guard. Karl touching it while the guard is chasing raises <c>PlayerCaught</c>.
+    /// A hidden Karl is never caught: he can only hide while unseen, so a guard running past the locker misses him.
     /// Player and Enemy layers don't collide, so this child must be on a layer that does collide with Player
     /// (the Trigger layer). Only fires once until it is re-enabled (respawn resets it from Task 14).
     /// </summary>
@@ -24,6 +26,8 @@ namespace EyesOfTheState.Enemies
         [SerializeField] private LayerMask _playerLayers;
 
         private bool _hasCaught;
+        private Collider2D _cachedPlayerCollider; // GetComponentInParent only when the collider changes
+        private PlayerVisibility _cachedVisibility;
 
         private void Awake()
         {
@@ -44,6 +48,14 @@ namespace EyesOfTheState.Enemies
         {
             if (!enabled || _hasCaught || !_brain.IsChasing) return;
             if ((_playerLayers.value & (1 << other.gameObject.layer)) == 0) return;
+
+            if (other != _cachedPlayerCollider)
+            {
+                _cachedPlayerCollider = other;
+                _cachedVisibility = other.GetComponentInParent<PlayerVisibility>();
+            }
+
+            if (_cachedVisibility != null && _cachedVisibility.IsHidden) return;
 
             _hasCaught = true;
             if (_brain.DebugLog) Debug.Log($"{_brain.name}: caught Karl.", this);

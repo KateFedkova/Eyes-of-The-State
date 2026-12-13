@@ -100,6 +100,9 @@ namespace EyesOfTheState.Enemies
             float deltaTime = Time.deltaTime;
             Vision.Scan();
             _suspicion.Tick(deltaTime, Vision.CanSeePlayer, Vision.Closeness, Vision.Visibility);
+
+            // Tell Karl he is being watched, and whether by an alerted guard (that stops him from hiding).
+            if (Vision.SeenPlayer != null) Vision.SeenPlayer.ReportSeen(AlertLevel == AlertLevel.Alerted);
             CurrentState?.Tick(deltaTime);
         }
 

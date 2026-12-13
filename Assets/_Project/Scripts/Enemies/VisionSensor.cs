@@ -75,6 +75,9 @@ namespace EyesOfTheState.Enemies
         /// PlayerVisibility), 0 while not seen. Scales how fast suspicion fills.</summary>
         public float Visibility { get; private set; }
 
+        /// <summary>Karl's PlayerVisibility while he is seen, null otherwise. <see cref="EnemyBrain"/> reports to it.</summary>
+        public PlayerVisibility SeenPlayer { get; private set; }
+
         private void Awake()
         {
             _motor = GetComponent<EnemyMotor>();
@@ -99,6 +102,7 @@ namespace EyesOfTheState.Enemies
             CanSeePlayer = false;
             Closeness = 0f;
             Visibility = 0f;
+            SeenPlayer = null;
         }
 
         private void OnValidate()
@@ -153,6 +157,7 @@ namespace EyesOfTheState.Enemies
             CanSeePlayer = false;
             Closeness = 0f;
             Visibility = 0f;
+            SeenPlayer = null;
             _hasCheckedTarget = false;
             if (!enabled) return;
 
@@ -171,15 +176,8 @@ namespace EyesOfTheState.Enemies
                 Closeness = 1f - Mathf.Clamp01(distance / viewDistance);
 
                 PlayerVisibility visibility = GetVisibility(_playerHits[i]);
-                if (visibility != null)
-                {
-                    Visibility = visibility.VisibilityFactor;
-                    visibility.ReportSeen();
-                }
-                else
-                {
-                    Visibility = 1f;
-                }
+                SeenPlayer = visibility;
+                Visibility = visibility != null ? visibility.VisibilityFactor : 1f;
 
                 break;
             }

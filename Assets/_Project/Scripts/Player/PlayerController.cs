@@ -37,8 +37,8 @@ namespace EyesOfTheState.Player
         /// <summary>Whether movement input turns Karl around. Locked while pushing so he keeps facing the box.</summary>
         public bool CanTurn => CurrentMode == PlayerMode.Normal;
 
-        /// <summary>Whether Karl may use interactables. Pushing allows it to release the box; Hiding (exit) later.</summary>
-        public bool CanInteract => CurrentMode is PlayerMode.Normal or PlayerMode.Pushing;
+        /// <summary>Whether Karl may use interactables. Pushing allows it to release the box, Hiding to leave the spot.</summary>
+        public bool CanInteract => CurrentMode is PlayerMode.Normal or PlayerMode.Pushing or PlayerMode.Hiding;
 
         public void SetMode(PlayerMode mode)
         {

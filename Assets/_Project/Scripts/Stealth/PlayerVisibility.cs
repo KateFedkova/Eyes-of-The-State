@@ -6,7 +6,7 @@ namespace EyesOfTheState.Stealth
     /// <summary>
     /// How easy Karl is to see right now. Guards' <c>VisionSensor</c>s read it: a hidden Karl is never seen, and a
     /// lower <see cref="VisibilityFactor"/> makes their suspicion fill slower. Guards also report back each frame they
-    /// see him (<see cref="ReportSeen"/>), so hiding spots can refuse Karl while he is in view.
+    /// see him (<see cref="ReportSeen"/>), so hiding spots can refuse Karl while an alerted guard watches him.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerController))]
@@ -21,8 +21,9 @@ namespace EyesOfTheState.Stealth
 
         private PlayerController _controller;
         private float _lastSeenTime = float.NegativeInfinity;
+        private float _lastSeenByAlertedTime = float.NegativeInfinity;
 
-        /// <summary>Inside a hiding spot: guards can't see him at all. Set by HidingSpot (Task 12b).</summary>
+        /// <summary>Inside a hiding spot: guards can't see him at all. Set by <see cref="PlayerHider"/>.</summary>
         public bool IsHidden { get; private set; }
 
         public bool IsCrouching => _controller.IsCrouching;
@@ -39,6 +40,10 @@ namespace EyesOfTheState.Stealth
 
         /// <summary>True while at least one guard can see Karl (within the config's seen memory).</summary>
         public bool IsSeen => Time.time - _lastSeenTime <= _config.SeenMemory;
+
+        /// <summary>True while an Alerted guard ("!") can see Karl. Hiding is refused then; a merely suspicious
+        /// guard ("?") doesn't stop it.</summary>
+        public bool IsSeenByAlertedGuard => Time.time - _lastSeenByAlertedTime <= _config.SeenMemory;
 
         private void Awake()
         {
@@ -66,13 +71,14 @@ namespace EyesOfTheState.Stealth
 #endif
         }
 
-        /// <summary>Called by a guard's vision every frame it sees Karl.</summary>
-        public void ReportSeen()
+        /// <summary>Called by a guard every frame he sees Karl, saying whether the guard is Alerted.</summary>
+        public void ReportSeen(bool isAlertedGuard)
         {
             _lastSeenTime = Time.time;
+            if (isAlertedGuard) _lastSeenByAlertedTime = Time.time;
         }
 
-        /// <summary>Called by a hiding spot when Karl enters or leaves it.</summary>
+        /// <summary>Called by <see cref="PlayerHider"/> when Karl enters or leaves a hiding spot.</summary>
         public void SetHidden(bool isHidden)
         {
             IsHidden = isHidden;
