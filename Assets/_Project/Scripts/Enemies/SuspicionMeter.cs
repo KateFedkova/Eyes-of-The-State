@@ -43,13 +43,14 @@ namespace EyesOfTheState.Enemies
         /// <summary>
         /// Advance the meter by <paramref name="deltaTime"/> seconds.
         /// <paramref name="closeness"/> is 1 when Karl is right next to the guard, 0 at the edge of his view distance.
+        /// <paramref name="visibility"/> (0..1) scales the fill rate: crouching or standing in shadow fills it slower.
         /// </summary>
-        public void Tick(float deltaTime, bool isPlayerSeen, float closeness)
+        public void Tick(float deltaTime, bool isPlayerSeen, float closeness, float visibility = 1f)
         {
             if (deltaTime <= 0f) return;
 
             float change = isPlayerSeen
-                ? Mathf.Lerp(_farFillRate, _nearFillRate, Mathf.Clamp01(closeness)) * deltaTime
+                ? Mathf.Lerp(_farFillRate, _nearFillRate, Mathf.Clamp01(closeness)) * Mathf.Clamp01(visibility) * deltaTime
                 : -_drainRate * deltaTime;
 
             Value = Mathf.Clamp01(Value + change);

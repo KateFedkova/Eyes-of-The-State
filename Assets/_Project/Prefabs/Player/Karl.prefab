@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 7301608953656103375}
   - component: {fileID: 8829902724147001853}
   - component: {fileID: 3202878743391489488}
+  - component: {fileID: 3750492830988104522}
+  - component: {fileID: 7798539278522959473}
   m_Layer: 7
   m_Name: Karl
   m_TagString: Untagged
@@ -204,6 +206,39 @@ MonoBehaviour:
   _interactor: {fileID: 8829902724147001853}
   _bodyCollider: {fileID: 3137799950221599308}
   _debugLog: 1
+--- !u!114 &3750492830988104522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664846433914879928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f22262d6f064c64e9a9675a18af5a36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Player.PlayerCrouch
+  _config: {fileID: 11400000, guid: 1ea3bc453a407bd4793adbd9331c6a86, type: 2}
+  _input: {fileID: 2018535312956159191}
+  _bodyCollider: {fileID: 3137799950221599308}
+  _ceilingLayers:
+    serializedVersion: 2
+    m_Bits: 1088
+  _debugLog: 0
+--- !u!114 &7798539278522959473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664846433914879928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e06d21daaafaead46856ad6c5508b41a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Stealth.PlayerVisibility
+  _config: {fileID: 11400000, guid: b077e4e0553ee4943947d9fdee4cf6c2, type: 2}
+  _showDebugLabel: 1
 --- !u!1 &7270371971757055085
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,6 +370,8 @@ MonoBehaviour:
   _motor: {fileID: 7301608953656103375}
   _controller: {fileID: 4070017718349909335}
   _spriteFacesRight: 1
+  _squashWhenCrouching: 1
+  _crouchSquash: 0.55
 --- !u!1 &8448362443135360095
 GameObject:
   m_ObjectHideFlags: 0

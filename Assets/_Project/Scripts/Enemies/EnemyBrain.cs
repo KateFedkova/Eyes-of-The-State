@@ -99,7 +99,7 @@ namespace EyesOfTheState.Enemies
         {
             float deltaTime = Time.deltaTime;
             Vision.Scan();
-            _suspicion.Tick(deltaTime, Vision.CanSeePlayer, Vision.Closeness);
+            _suspicion.Tick(deltaTime, Vision.CanSeePlayer, Vision.Closeness, Vision.Visibility);
             CurrentState?.Tick(deltaTime);
         }
 

@@ -1,12 +1,14 @@
+using EyesOfTheState.Stealth;
 using UnityEngine;
 
 namespace EyesOfTheState.Enemies
 {
     /// <summary>
-    /// The guard's eyes. Karl is seen only if ALL of these pass: within view distance of the eye; inside the view cone
-    /// around the facing direction; on the same platform level (feet height difference ≤ vertical tolerance); and a
-    /// line from the eye to Karl's head or body centre is not blocked by Ground / VisionBlocker / Pushable colliders
-    /// (one-way platforms don't block).
+    /// The guard's eyes. Karl is seen only if ALL of these pass: he is not hidden (<see cref="PlayerVisibility"/>);
+    /// within view distance of the eye; inside the view cone around the facing direction; on the same platform level
+    /// (feet height difference ≤ vertical tolerance); and a line from the eye to Karl's head or body centre is not
+    /// blocked by Ground / VisionBlocker / Pushable colliders (one-way platforms don't block). Crouching shrinks
+    /// Karl's collider, so his head drops behind low cover by itself.
     /// Finds Karl with an overlap query on the Player layer, so the prefab needs no scene reference.
     /// <see cref="EnemyBrain"/> calls <see cref="Scan"/> once per frame before ticking the suspicion meter.
     /// </summary>
@@ -47,10 +49,13 @@ namespace EyesOfTheState.Enemies
         private SightResult _lastResult = SightResult.Seen; // differs from the first real result, so it gets logged
         private Collider2D _lastBlocker;
         private Collider2D _blocker; // what blocked the last line of sight check
+        private Collider2D _cachedPlayerCollider; // GetComponentInParent only when the collider changes
+        private PlayerVisibility _cachedVisibility;
 
         private enum SightResult
         {
             NoPlayerInRange,
+            Hidden,
             TooFar,
             OtherLevel,
             OutsideCone,
@@ -65,6 +70,10 @@ namespace EyesOfTheState.Enemies
 
         /// <summary>1 when Karl is right at the eye, 0 at the edge of the view distance. 0 while not seen.</summary>
         public float Closeness { get; private set; }
+
+        /// <summary>Karl's <see cref="PlayerVisibility.VisibilityFactor"/> while seen (1 if he has no
+        /// PlayerVisibility), 0 while not seen. Scales how fast suspicion fills.</summary>
+        public float Visibility { get; private set; }
 
         private void Awake()
         {
@@ -89,6 +98,7 @@ namespace EyesOfTheState.Enemies
         {
             CanSeePlayer = false;
             Closeness = 0f;
+            Visibility = 0f;
         }
 
         private void OnValidate()
@@ -142,6 +152,7 @@ namespace EyesOfTheState.Enemies
         {
             CanSeePlayer = false;
             Closeness = 0f;
+            Visibility = 0f;
             _hasCheckedTarget = false;
             if (!enabled) return;
 
@@ -158,6 +169,18 @@ namespace EyesOfTheState.Enemies
                 CanSeePlayer = true;
                 LastSeenPosition = target;
                 Closeness = 1f - Mathf.Clamp01(distance / viewDistance);
+
+                PlayerVisibility visibility = GetVisibility(_playerHits[i]);
+                if (visibility != null)
+                {
+                    Visibility = visibility.VisibilityFactor;
+                    visibility.ReportSeen();
+                }
+                else
+                {
+                    Visibility = 1f;
+                }
+
                 break;
             }
 
@@ -173,6 +196,10 @@ namespace EyesOfTheState.Enemies
             distance = toTarget.magnitude;
             _lastCheckedTarget = target;
             _hasCheckedTarget = true;
+
+            // 0. Inside a hiding spot: invisible, whatever else is true.
+            PlayerVisibility visibility = GetVisibility(playerCollider);
+            if (visibility != null && visibility.IsHidden) return SightResult.Hidden;
 
             // 1. Distance (overlap uses the collider's edge, so check the centre too).
             if (distance > viewDistance) return SightResult.TooFar;
@@ -195,6 +222,17 @@ namespace EyesOfTheState.Enemies
             }
 
             return HasLineOfSight(eye, target) ? SightResult.Seen : SightResult.Blocked;
+        }
+
+        private PlayerVisibility GetVisibility(Collider2D playerCollider)
+        {
+            if (playerCollider != _cachedPlayerCollider)
+            {
+                _cachedPlayerCollider = playerCollider;
+                _cachedVisibility = playerCollider.GetComponentInParent<PlayerVisibility>();
+            }
+
+            return _cachedVisibility;
         }
 
         private bool HasLineOfSight(Vector2 eye, Vector2 point)

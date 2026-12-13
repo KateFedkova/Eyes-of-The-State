@@ -145,6 +145,21 @@ namespace EyesOfTheState.Tests
         }
 
         [Test]
+        public void LowerVisibilityFillsSlower()
+        {
+            _meter.Tick(0.1f, true, 1f, 0.5f);
+            Assert.AreEqual(0.1f, _meter.Value, Tolerance);
+        }
+
+        [Test]
+        public void VisibilityDoesNotChangeDraining()
+        {
+            _meter.Tick(0.2f, true, 1f); // 0.4
+            _meter.Tick(1f, false, 0f, 0.5f); // drains at the normal rate: 0.15
+            Assert.AreEqual(0.15f, _meter.Value, Tolerance);
+        }
+
+        [Test]
         public void ZeroDeltaTimeChangesNothing()
         {
             _meter.Tick(0f, true, 1f);

@@ -261,7 +261,10 @@ namespace EyesOfTheState.Player
 
         private void UpdateHorizontal()
         {
-            float topSpeed = (_runHeld ? _config.RunSpeed : _config.WalkSpeed) * SpeedMultiplier;
+            float baseSpeed = _controller.IsCrouching ? _config.CrouchSpeed
+                : _runHeld ? _config.RunSpeed
+                : _config.WalkSpeed;
+            float topSpeed = baseSpeed * SpeedMultiplier;
             float targetX = _moveInput * topSpeed;
 
             // Work relative to the ground so a moving platform carries Karl and walking on it feels normal.

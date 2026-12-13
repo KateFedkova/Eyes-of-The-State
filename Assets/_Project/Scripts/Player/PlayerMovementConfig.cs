@@ -16,6 +16,14 @@ namespace EyesOfTheState.Player
         [Tooltip("Top horizontal speed while Run is held, in units per second.")]
         [SerializeField, Min(0f)] private float _runSpeed = 6.5f;
 
+        [Header("Crouch")]
+        [Tooltip("Top horizontal speed while crouching (Left Ctrl held), in units per second. Guards walk at 1.8.")]
+        [SerializeField, Min(0f)] private float _crouchSpeed = 1.6f;
+
+        [Tooltip("Height of Karl's collider while crouching, in units (standing is 1.8). His head must drop below " +
+                 "the top of cover for it to hide him: keep this below the height of a box (1).")]
+        [SerializeField, Min(0.2f)] private float _crouchHeight = 0.9f;
+
         [Header("Ground")]
         [Tooltip("How fast Karl speeds up on the ground (units per second, per second). Higher = snappier start.")]
         [SerializeField, Min(0f)] private float _groundAcceleration = 50f;
@@ -67,6 +75,8 @@ namespace EyesOfTheState.Player
 
         public float WalkSpeed => _walkSpeed;
         public float RunSpeed => _runSpeed;
+        public float CrouchSpeed => _crouchSpeed;
+        public float CrouchHeight => _crouchHeight;
         public float GroundAcceleration => _groundAcceleration;
         public float GroundDeceleration => _groundDeceleration;
         public float AirAcceleration => _airAcceleration;

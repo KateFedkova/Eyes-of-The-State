@@ -19,14 +19,20 @@ namespace EyesOfTheState.Player
 
         public PlayerMode CurrentMode { get; private set; } = PlayerMode.Normal;
 
+        /// <summary>Set by <see cref="PlayerCrouch"/>. Crouching is a posture, not a mode: Karl still moves normally.</summary>
+        public bool IsCrouching { get; private set; }
+
         /// <summary>Whether horizontal movement input is applied.</summary>
         public bool CanMove => CurrentMode is PlayerMode.Normal or PlayerMode.Pushing;
 
-        /// <summary>Whether Karl may jump. Pushing, hiding and playing the violin will not allow it.</summary>
-        public bool CanJump => CurrentMode == PlayerMode.Normal;
+        /// <summary>Whether Karl may jump. Crouching, pushing, hiding and playing the violin will not allow it.</summary>
+        public bool CanJump => CurrentMode == PlayerMode.Normal && !IsCrouching;
 
-        /// <summary>Whether holding Run speeds Karl up. Not while pushing a box.</summary>
-        public bool CanRun => CurrentMode == PlayerMode.Normal;
+        /// <summary>Whether holding Run speeds Karl up. Not while pushing a box or crouching.</summary>
+        public bool CanRun => CurrentMode == PlayerMode.Normal && !IsCrouching;
+
+        /// <summary>Whether Karl may start or stay crouched. Any other mode makes him stand up (when there is room).</summary>
+        public bool CanCrouch => CurrentMode == PlayerMode.Normal;
 
         /// <summary>Whether movement input turns Karl around. Locked while pushing so he keeps facing the box.</summary>
         public bool CanTurn => CurrentMode == PlayerMode.Normal;
@@ -42,6 +48,15 @@ namespace EyesOfTheState.Player
 
             CurrentMode = mode;
             ModeChanged?.Invoke(mode);
+        }
+
+        /// <summary>Called by <see cref="PlayerCrouch"/> only.</summary>
+        public void SetCrouching(bool isCrouching)
+        {
+            if (isCrouching == IsCrouching) return;
+
+            if (_debugLog) Debug.Log($"[PlayerController] Crouching {isCrouching}", this);
+            IsCrouching = isCrouching;
         }
     }
 }
