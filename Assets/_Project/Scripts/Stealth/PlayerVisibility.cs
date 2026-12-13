@@ -22,19 +22,28 @@ namespace EyesOfTheState.Stealth
         private PlayerController _controller;
         private float _lastSeenTime = float.NegativeInfinity;
         private float _lastSeenByAlertedTime = float.NegativeInfinity;
+        private int _shadowZoneCount;
 
         /// <summary>Inside a hiding spot: guards can't see him at all. Set by <see cref="PlayerHider"/>.</summary>
         public bool IsHidden { get; private set; }
 
         public bool IsCrouching => _controller.IsCrouching;
 
-        /// <summary>0 = hidden … 1 = fully visible. Multiplies how fast a guard's suspicion fills.</summary>
+        /// <summary>True while Karl stands in at least one <see cref="ShadowZone"/>.</summary>
+        public bool IsInShadow => _shadowZoneCount > 0;
+
+        /// <summary>0 = hidden … 1 = fully visible. Multiplies how fast a guard's suspicion fills.
+        /// Crouching and shadow multiply together.</summary>
         public float VisibilityFactor
         {
             get
             {
                 if (IsHidden) return 0f;
-                return IsCrouching ? _config.CrouchVisibility : 1f;
+
+                float factor = 1f;
+                if (IsCrouching) factor *= _config.CrouchVisibility;
+                if (IsInShadow) factor *= _config.ShadowVisibility;
+                return factor;
             }
         }
 
@@ -66,7 +75,7 @@ namespace EyesOfTheState.Stealth
 #if UNITY_EDITOR
             if (!_showDebugLabel || !Application.isPlaying || _controller == null || _config == null) return;
 
-            string label = $"hidden {IsHidden}  crouch {IsCrouching}\nvisibility {VisibilityFactor:F2}  seen {IsSeen}";
+            string label = $"hidden {IsHidden}  crouch {IsCrouching}  shadow {IsInShadow}\nvisibility {VisibilityFactor:F2}  seen {IsSeen}";
             UnityEditor.Handles.Label(transform.position + Vector3.up * 3.2f, label);
 #endif
         }
@@ -82,6 +91,18 @@ namespace EyesOfTheState.Stealth
         public void SetHidden(bool isHidden)
         {
             IsHidden = isHidden;
+        }
+
+        /// <summary>Called by a <see cref="ShadowZone"/> when Karl walks in. Zones can overlap, so this counts.</summary>
+        public void EnterShadow()
+        {
+            _shadowZoneCount++;
+        }
+
+        /// <summary>Called by a <see cref="ShadowZone"/> when Karl walks out.</summary>
+        public void ExitShadow()
+        {
+            _shadowZoneCount = Mathf.Max(0, _shadowZoneCount - 1);
         }
     }
 }
