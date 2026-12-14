@@ -1,3 +1,4 @@
+using EyesOfTheState.Core;
 using UnityEngine;
 
 namespace EyesOfTheState.Level
@@ -5,9 +6,10 @@ namespace EyesOfTheState.Level
     /// <summary>
     /// Base for anything that switches <see cref="Activatable"/> targets: pressure plates, levers, control panels.
     /// Holds the target list, sends the starting state to the targets in Start and draws wiring lines in the
-    /// Scene view so you can see what is connected to what.
+    /// Scene view so you can see what is connected to what. On respawn it goes back to its state at the last
+    /// checkpoint and snaps its targets to match, which also resets doors, machines and activatable platforms.
     /// </summary>
-    public abstract class ActivationSource : MonoBehaviour
+    public abstract class ActivationSource : MonoBehaviour, IResettable
     {
         [Header("Targets")]
         [Tooltip("Doors, platforms or machines this source switches.")]
@@ -19,6 +21,8 @@ namespace EyesOfTheState.Level
         [Header("Debug")]
         [Tooltip("Log state changes to the Console. Turn off before committing.")]
         [SerializeField] private bool _debugLog;
+
+        private bool _savedIsOn;
 
         public bool IsOn { get; private set; }
 
@@ -41,10 +45,21 @@ namespace EyesOfTheState.Level
             }
         }
 
+        protected virtual void OnEnable()
+        {
+            ResettableRegistry.Register(this);
+        }
+
         protected virtual void Start()
         {
             // Targets snap (no animation) to match this source when the level starts.
             SetOn(StartsOn, true);
+            SaveState(); // first snapshot for a respawn before any checkpoint
+        }
+
+        protected virtual void OnDisable()
+        {
+            ResettableRegistry.Unregister(this);
         }
 
         protected virtual void OnValidate()
@@ -61,6 +76,16 @@ namespace EyesOfTheState.Level
             {
                 if (target != null) Gizmos.DrawLine(transform.position, target.transform.position);
             }
+        }
+
+        public virtual void SaveState()
+        {
+            _savedIsOn = IsOn;
+        }
+
+        public virtual void ResetState()
+        {
+            SetOn(_savedIsOn, true);
         }
 
         /// <summary>Changes the state and forwards it to every target.</summary>

@@ -1,4 +1,5 @@
 using System;
+using EyesOfTheState.Core;
 using EyesOfTheState.Core.Events;
 using EyesOfTheState.Enemies.States;
 using UnityEngine;
@@ -10,10 +11,11 @@ namespace EyesOfTheState.Enemies
     /// <see cref="SuspicionMeter"/>, then tick the current state. Owns the state objects and is the only place that
     /// switches states (<see cref="ChangeState"/>). States: Patrol, Investigate, Chase, Search, Return.
     /// Noises arrive through the <see cref="HearingSensor"/> and <see cref="HearNoise"/>.
+    /// On respawn the guard always goes back to his start post, calm and patrolling (<see cref="IResettable"/>).
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(EnemyMotor), typeof(VisionSensor))]
-    public sealed class EnemyBrain : MonoBehaviour
+    public sealed class EnemyBrain : MonoBehaviour, IResettable
     {
         [Header("References")]
         [SerializeField] private EnemyConfig _config;
@@ -83,6 +85,7 @@ namespace EyesOfTheState.Enemies
         private void OnEnable()
         {
             if (_suspicion != null) _suspicion.LevelChanged += OnAlertLevelChanged;
+            ResettableRegistry.Register(this);
         }
 
         private void Start()
@@ -113,6 +116,7 @@ namespace EyesOfTheState.Enemies
         {
             if (_suspicion != null) _suspicion.LevelChanged -= OnAlertLevelChanged;
             if (Motor != null) Motor.Stop();
+            ResettableRegistry.Unregister(this);
         }
 
         private void OnValidate()
@@ -162,6 +166,22 @@ namespace EyesOfTheState.Enemies
             if (_debugLog) Debug.Log($"{name}: state → {next.GetType().Name}", this);
             CurrentState.Enter();
             StateChanged?.Invoke(CurrentState);
+        }
+
+        /// <summary>Guards don't remember anything at checkpoints: they always reset to their start.</summary>
+        public void SaveState() { }
+
+        public void ResetState()
+        {
+            if (!enabled || _suspicion == null) return;
+
+            CurrentState?.Exit();
+            CurrentState = null; // so ChangeState re-enters Patrol even if he was already patrolling
+            Motor.ResetToStart();
+            _suspicion.Reset();
+            ChangeState(PatrolState);
+
+            if (_debugLog) Debug.Log($"{name}: reset to start.", this);
         }
 
         /// <summary>

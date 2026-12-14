@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 2478444355643711284}
   - component: {fileID: 7830327178236364256}
   - component: {fileID: 4923177130930108171}
+  - component: {fileID: 2520524533085486724}
   m_Layer: 7
   m_Name: Karl
   m_TagString: Untagged
@@ -210,7 +211,7 @@ MonoBehaviour:
   _motor: {fileID: 7301608953656103375}
   _interactor: {fileID: 8829902724147001853}
   _bodyCollider: {fileID: 3137799950221599308}
-  _debugLog: 0
+  _debugLog: 1
 --- !u!114 &3750492830988104522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,6 +298,29 @@ MonoBehaviour:
   _glow: {fileID: 8921707493840897007}
   _audio: {fileID: 0}
   _drawNoise: 0
+  _debugLog: 0
+--- !u!114 &2520524533085486724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664846433914879928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3dd6f4127ba3d84391aca01e20dcc89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Level.PlayerRespawner
+  _config: {fileID: 11400000, guid: 5a8bc07cc78c9494a849148fa408ac10, type: 2}
+  _checkpointManager: {fileID: 0}
+  _controller: {fileID: 4070017718349909335}
+  _motor: {fileID: 7301608953656103375}
+  _bodyCollider: {fileID: 3137799950221599308}
+  _camera: {fileID: 0}
+  _playerCaught: {fileID: 11400000, guid: 3398427a3841aab4381405fb9da47009, type: 2}
+  _playerFell: {fileID: 11400000, guid: fcae3a792ad4a4647b694b7aee500754, type: 2}
+  _respawnStarted: {fileID: 11400000, guid: 061a4da3bc212e9449dec013002d3caf, type: 2}
+  _playerRespawned: {fileID: 11400000, guid: f2b38a66fa36abf4abdaa4624d048e89, type: 2}
   _debugLog: 0
 --- !u!1 &2278716117473876366
 GameObject:

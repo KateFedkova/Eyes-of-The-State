@@ -1,3 +1,4 @@
+using EyesOfTheState.Core;
 using UnityEngine;
 
 namespace EyesOfTheState.Level
@@ -5,12 +6,13 @@ namespace EyesOfTheState.Level
     /// <summary>
     /// Travels from its start position through the waypoints while activated, waiting at each one, and stops where
     /// it is when deactivated. Kinematic Rigidbody2D moved by velocity; Karl rides it through
-    /// <c>GroundSensor.GroundVelocity</c>.
+    /// <c>GroundSensor.GroundVelocity</c>. On respawn it returns to where it was (and which leg it was on) at the last
+    /// checkpoint; whether it is running is restored by its source.
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-100)] // move before Karl's GroundSensor/PlayerMotor read velocities
     [RequireComponent(typeof(Rigidbody2D))]
-    public sealed class MovingPlatform : Activatable
+    public sealed class MovingPlatform : Activatable, IResettable
     {
         [Header("References")]
         [SerializeField] private MechanismConfig _config;
@@ -30,6 +32,11 @@ namespace EyesOfTheState.Level
         private int _targetIndex = 1;
         private int _direction = 1;
         private float _waitTimer;
+
+        private Vector2 _savedPosition;
+        private int _savedTargetIndex;
+        private int _savedDirection;
+        private float _savedWaitTimer;
 
         private void Awake()
         {
@@ -51,6 +58,21 @@ namespace EyesOfTheState.Level
             }
 
             if (_activeOnStart) SetActivated(true);
+        }
+
+        private void OnEnable()
+        {
+            ResettableRegistry.Register(this);
+        }
+
+        private void Start()
+        {
+            SaveState(); // first snapshot for a respawn before any checkpoint
+        }
+
+        private void OnDisable()
+        {
+            ResettableRegistry.Unregister(this);
         }
 
         private void FixedUpdate()
@@ -95,6 +117,22 @@ namespace EyesOfTheState.Level
                 Gizmos.DrawWireSphere(waypoint.position, 0.15f);
                 previous = waypoint.position;
             }
+        }
+
+        public void SaveState()
+        {
+            _savedPosition = _rigidbody.position;
+            _savedTargetIndex = _targetIndex;
+            _savedDirection = _direction;
+            _savedWaitTimer = _waitTimer;
+        }
+
+        public void ResetState()
+        {
+            KinematicMotion.Snap(_rigidbody, _savedPosition);
+            _targetIndex = _savedTargetIndex;
+            _direction = _savedDirection;
+            _waitTimer = _savedWaitTimer;
         }
 
         protected override void OnActivatedChanged(bool on, bool instant)

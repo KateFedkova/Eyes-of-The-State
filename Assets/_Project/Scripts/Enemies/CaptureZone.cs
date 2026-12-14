@@ -1,3 +1,4 @@
+using EyesOfTheState.Core;
 using EyesOfTheState.Core.Events;
 using EyesOfTheState.Stealth;
 using UnityEngine;
@@ -8,11 +9,11 @@ namespace EyesOfTheState.Enemies
     /// Trigger child of the guard. Karl touching it while the guard is chasing raises <c>PlayerCaught</c>.
     /// A hidden Karl is never caught: he can only hide while unseen, so a guard running past the locker misses him.
     /// Player and Enemy layers don't collide, so this child must be on a layer that does collide with Player
-    /// (the Trigger layer). Only fires once until it is re-enabled (respawn resets it from Task 14).
+    /// (the Trigger layer). Only fires once until the respawn resets it (<see cref="IResettable"/>).
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Collider2D))]
-    public sealed class CaptureZone : MonoBehaviour
+    public sealed class CaptureZone : MonoBehaviour, IResettable
     {
         [Header("References")]
         [Tooltip("The EnemyBrain on the Guard root.")]
@@ -41,6 +42,12 @@ namespace EyesOfTheState.Enemies
         private void OnEnable()
         {
             _hasCaught = false;
+            ResettableRegistry.Register(this);
+        }
+
+        private void OnDisable()
+        {
+            ResettableRegistry.Unregister(this);
         }
 
         // Stay, not Enter: Karl may already be touching the guard when the chase starts.
@@ -68,6 +75,13 @@ namespace EyesOfTheState.Enemies
 
             if (TryGetComponent(out Collider2D zone) && !zone.isTrigger)
                 Debug.LogWarning($"{name}: CaptureZone collider must have Is Trigger ticked.", this);
+        }
+
+        public void SaveState() { }
+
+        public void ResetState()
+        {
+            _hasCaught = false;
         }
 
         private void OnDrawGizmos()

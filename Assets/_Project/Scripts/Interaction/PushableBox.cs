@@ -1,4 +1,5 @@
 using System;
+using EyesOfTheState.Core;
 using EyesOfTheState.Player;
 using UnityEngine;
 
@@ -9,10 +10,11 @@ namespace EyesOfTheState.Interaction
     /// While nobody holds it, its X position is frozen so Karl can't nudge it by walking into it and can stand on it
     /// safely as a step. It still falls with gravity. Raises <see cref="Impacted"/> on hard collisions, which will
     /// emit <c>NoiseType.ObjectImpact</c> noise in Task 12.
+    /// On respawn it goes back to where it was at the last checkpoint (<see cref="IResettable"/>).
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D))]
-    public sealed class PushableBox : MonoBehaviour, IInteractable
+    public sealed class PushableBox : MonoBehaviour, IInteractable, IResettable
     {
         private const RigidbodyConstraints2D ParkedConstraints =
             RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
@@ -37,6 +39,7 @@ namespace EyesOfTheState.Interaction
         [SerializeField] private bool _debugLog;
 
         private Rigidbody2D _rigidbody;
+        private Vector2 _savedPosition;
 
         /// <summary>Raised when the box hits something faster than <see cref="PushConfig.ImpactSpeed"/>,
         /// with the impact speed. Task 12 turns this into noise.</summary>
@@ -63,6 +66,21 @@ namespace EyesOfTheState.Interaction
             }
 
             _rigidbody.constraints = ParkedConstraints;
+        }
+
+        private void OnEnable()
+        {
+            ResettableRegistry.Register(this);
+        }
+
+        private void Start()
+        {
+            SaveState(); // first snapshot: respawning before any checkpoint puts the box back where it was placed
+        }
+
+        private void OnDisable()
+        {
+            ResettableRegistry.Unregister(this);
         }
 
         private void OnValidate()
@@ -118,6 +136,20 @@ namespace EyesOfTheState.Interaction
             if (!isHeld) _rigidbody.linearVelocityX = 0f;
 
             if (_debugLog) Debug.Log($"[PushableBox] {name} {(isHeld ? "grabbed" : "released")}", this);
+        }
+
+        public void SaveState()
+        {
+            _savedPosition = _rigidbody.position;
+        }
+
+        public void ResetState()
+        {
+            // Karl let go already: respawn puts him in Disabled mode, which makes the PlayerPusher release.
+            _rigidbody.linearVelocity = Vector2.zero;
+            _rigidbody.position = _savedPosition;
+            transform.position = new Vector3(_savedPosition.x, _savedPosition.y, transform.position.z);
+            if (!IsHeld) _rigidbody.constraints = ParkedConstraints;
         }
 
         /// <summary>Called by <see cref="PlayerPusher"/> in FixedUpdate so the box moves exactly with Karl.</summary>

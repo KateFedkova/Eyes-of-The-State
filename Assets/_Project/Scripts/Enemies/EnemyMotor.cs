@@ -39,6 +39,7 @@ namespace EyesOfTheState.Enemies
         private int _moveDirection;
         private float _moveSpeed;
         private int _checkedDirection; // facing the ledge/wall checks were last run for
+        private Vector2 _startPosition;
 
         /// <summary>+1 right, −1 left.</summary>
         public int FacingDirection { get; private set; }
@@ -76,6 +77,7 @@ namespace EyesOfTheState.Enemies
             _wallFilter.SetLayerMask(_wallLayers);
 
             FacingDirection = _startFacingRight ? 1 : -1;
+            _startPosition = _rigidbody.position;
         }
 
         private void FixedUpdate()
@@ -131,6 +133,19 @@ namespace EyesOfTheState.Enemies
         {
             _moveDirection = 0;
             _moveSpeed = 0f;
+        }
+
+        /// <summary>Back to where the guard was placed, facing his start direction, standing still (respawn).</summary>
+        public void ResetToStart()
+        {
+            Stop();
+            _rigidbody.linearVelocity = Vector2.zero;
+            _rigidbody.position = _startPosition;
+            transform.position = new Vector3(_startPosition.x, _startPosition.y, transform.position.z);
+            FacingDirection = _startFacingRight ? 1 : -1;
+            _checkedDirection = 0; // old ledge/wall results describe the old spot
+            IsLedgeAhead = false;
+            IsWallAhead = false;
         }
 
         /// <summary>Turn without walking.</summary>

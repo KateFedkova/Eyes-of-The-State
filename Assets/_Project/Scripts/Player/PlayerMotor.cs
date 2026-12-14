@@ -154,6 +154,24 @@ namespace EyesOfTheState.Player
             if (Mathf.Abs(deltaX) > StoppedThreshold) FacingDirection = deltaX > 0f ? 1 : -1;
         }
 
+        /// <summary>
+        /// Moves Karl instantly (respawn) and clears the jump and landing state, so the fall that ended in a pit
+        /// doesn't count as a hard landing at the checkpoint.
+        /// </summary>
+        public void Teleport(Vector2 position)
+        {
+            _rigidbody.linearVelocity = Vector2.zero;
+            _rigidbody.position = position;
+            transform.position = new Vector3(position.x, position.y, transform.position.z);
+
+            _groundVelocity = Vector2.zero;
+            _lastAirborneVelocityY = 0f;
+            _jumpBufferTimer = 0f;
+            _coyoteTimer = 0f;
+            _isJumping = false;
+            _jumpWasCut = false;
+        }
+
         private void OnJumpPressed()
         {
             _jumpHeld = true;
