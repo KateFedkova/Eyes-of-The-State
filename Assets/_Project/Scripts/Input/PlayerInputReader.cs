@@ -27,6 +27,9 @@ namespace EyesOfTheState.Input
         public event Action InteractPressed;
         public event Action PausePressed;
 
+        /// <summary>UI map Cancel (Esc). Only fires while Gameplay is disabled (pause menu, end screen).</summary>
+        public event Action CancelPressed;
+
         /// <summary>Horizontal movement in x (-1..1). Zero while Gameplay is disabled.</summary>
         public Vector2 Move => _controls.Gameplay.Move.ReadValue<Vector2>();
 
@@ -47,6 +50,7 @@ namespace EyesOfTheState.Input
             _controls.Gameplay.Jump.canceled += OnJumpCanceled;
             _controls.Gameplay.Interact.performed += OnInteractPerformed;
             _controls.Gameplay.Pause.performed += OnPausePerformed;
+            _controls.UI.Cancel.performed += OnCancelPerformed;
             _controls.Gameplay.Get().actionTriggered += OnGameplayActionTriggered;
 
             EnableGameplay();
@@ -58,6 +62,7 @@ namespace EyesOfTheState.Input
             _controls.Gameplay.Jump.canceled -= OnJumpCanceled;
             _controls.Gameplay.Interact.performed -= OnInteractPerformed;
             _controls.Gameplay.Pause.performed -= OnPausePerformed;
+            _controls.UI.Cancel.performed -= OnCancelPerformed;
             _controls.Gameplay.Get().actionTriggered -= OnGameplayActionTriggered;
 
             _controls.Disable();
@@ -86,6 +91,7 @@ namespace EyesOfTheState.Input
         private void OnJumpCanceled(InputAction.CallbackContext context) => JumpReleased?.Invoke();
         private void OnInteractPerformed(InputAction.CallbackContext context) => InteractPressed?.Invoke();
         private void OnPausePerformed(InputAction.CallbackContext context) => PausePressed?.Invoke();
+        private void OnCancelPerformed(InputAction.CallbackContext context) => CancelPressed?.Invoke();
 
         private void OnGameplayActionTriggered(InputAction.CallbackContext context)
         {
