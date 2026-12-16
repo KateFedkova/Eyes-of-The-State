@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: 61e59574e5a244e438fa7c1d7df0ed86
   - enabled: 1
+    path: Assets/_Project/Scenes/Prototype_Escape.unity
+    guid: 03b94b1635fd6ce4c9c76088eb9943a7
+  - enabled: 0
     path: Assets/_Project/Scenes/Sandbox/Sandbox_Stealth.unity
     guid: 8e63fbb343bcacd42bb708935636c9a0
   m_configObjects:

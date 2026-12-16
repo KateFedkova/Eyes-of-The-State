@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: GameSceneFlowConfig
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.UI.SceneFlowConfig
   _mainMenuScene: MainMenu
-  _firstLevelScene: Sandbox_Stealth
+  _firstLevelScene: Prototype_Escape
