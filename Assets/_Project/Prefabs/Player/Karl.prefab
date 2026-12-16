@@ -173,7 +173,7 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: 1ea3bc453a407bd4793adbd9331c6a86, type: 2}
   _input: {fileID: 2018535312956159191}
   _debugLog: 0
-  _showDebugLabel: 1
+  _showDebugLabel: 0
 --- !u!114 &8829902724147001853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -729,7 +729,7 @@ MonoBehaviour:
   _motor: {fileID: 7301608953656103375}
   _controller: {fileID: 4070017718349909335}
   _spriteFacesRight: 1
-  _squashWhenCrouching: 1
+  _squashWhenCrouching: 0
   _crouchSquash: 0.55
 --- !u!1 &8448362443135360095
 GameObject:
