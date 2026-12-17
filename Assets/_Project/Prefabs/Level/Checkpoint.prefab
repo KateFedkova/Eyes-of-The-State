@@ -98,7 +98,7 @@ MonoBehaviour:
   _playerLayers:
     serializedVersion: 2
     m_Bits: 128
-  _renderer: {fileID: 0}
+  _renderer: {fileID: 5029150000370113865}
   _unreachedColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
   _reachedColor: {r: 1, g: 0.75, b: 0.35, a: 1}
 --- !u!1 &6515550789576455140
@@ -117,7 +117,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7066421120222807855
 Transform:
   m_ObjectHideFlags: 0

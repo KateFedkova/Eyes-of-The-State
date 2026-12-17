@@ -124,7 +124,7 @@ MonoBehaviour:
     m_Bits: 1088
   _wallLayers:
     serializedVersion: 2
-    m_Bits: 1088
+    m_Bits: 64
   _startFacingRight: 1
 --- !u!114 &5696917883438579173
 MonoBehaviour:
@@ -257,7 +257,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 731643907
   m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 541ba0297b7b2bd43a4400b2ab53eeab, type: 3}
   m_Color: {r: 0.9245283, g: 0.82755345, b: 0.15990254, a: 1}
