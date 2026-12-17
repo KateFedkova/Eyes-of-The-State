@@ -1,3 +1,4 @@
+using System.Collections;
 using EyesOfTheState.Core.Events;
 using EyesOfTheState.Input;
 using UnityEngine;
@@ -7,6 +8,7 @@ namespace EyesOfTheState.UI
     /// <summary>
     /// "You escaped" screen. Opens on <c>LevelCompleted</c> (raised by a LevelExit): time stops so no guard can
     /// catch Karl afterwards, input switches Gameplay → UI. Buttons: Play Again, Main Menu.
+    /// With a <see cref="PauseBackgroundBlur"/> assigned, the frozen level is blurred behind the panel first.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class EndScreen : MonoBehaviour
@@ -22,6 +24,9 @@ namespace EyesOfTheState.UI
 
         [Tooltip("Button selected when the screen opens (Main Menu).")]
         [SerializeField] private GameObject _firstSelected;
+
+        [Tooltip("Optional. Full-screen blurred picture of the level shown behind the panel (same as the pause menu).")]
+        [SerializeField] private PauseBackgroundBlur _backgroundBlur;
 
         [Header("Events")]
         [Tooltip("Asset: ScriptableObjects/Events/LevelCompleted.")]
@@ -55,6 +60,9 @@ namespace EyesOfTheState.UI
         {
             if (_levelCompleted != null) _levelCompleted.OnRaised -= Show;
 
+            StopAllCoroutines();
+            if (_backgroundBlur != null) _backgroundBlur.Hide();
+
             if (IsShown)
             {
                 Time.timeScale = 1f;
@@ -74,6 +82,19 @@ namespace EyesOfTheState.UI
             Time.timeScale = 0f;
             AudioListener.pause = true;
             _input.DisableGameplay();
+
+            if (_backgroundBlur != null) StartCoroutine(OpenAfterBlur());
+            else OpenPanel();
+        }
+
+        private IEnumerator OpenAfterBlur()
+        {
+            yield return _backgroundBlur.CaptureAndShow();
+            OpenPanel();
+        }
+
+        private void OpenPanel()
+        {
             _panel.SetActive(true);
             MenuSelection.Select(_firstSelected);
         }

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace EyesOfTheState.UI
 {
     /// <summary>
-    /// Blurred, darkened picture of the frozen game behind the pause menu, so the menu text is easy to read.
+    /// Blurred, darkened picture of the frozen game behind the pause menu or end screen, so the text is easy to read.
     /// On pause it takes one screenshot (before the menu is drawn), shrinks it several times and scales it back up
     /// with smooth filtering, which blurs it, then shows it full-screen on this RawImage. No shader or package needed.
     /// Put it on a full-screen RawImage under the pause canvas, drawn behind the pause and controls panels.
