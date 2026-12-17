@@ -8,8 +8,9 @@ using UnityEngine;
 namespace EyesOfTheState.Level
 {
     /// <summary>
-    /// Sends Karl back to the last checkpoint when he is caught (<c>PlayerCaught</c>) or falls into a hazard
-    /// (<c>PlayerFell</c>): Disabled mode → <c>RespawnStarted</c> (screen fades out) → move Karl → reset the world
+    /// Sends Karl back to the last checkpoint when he is caught (<c>PlayerCaught</c>), falls into a hazard
+    /// (<c>PlayerFell</c>) or the pause menu asks for it (<c>RespawnRequested</c>): Disabled mode →
+    /// <c>RespawnStarted</c> (screen fades out) → move Karl → reset the world
     /// (<see cref="ResettableRegistry.ResetAll"/>) → <c>PlayerRespawned</c> (screen fades in) → Normal mode.
     /// Lives on Karl. Never references UI: the ScreenFader listens to the same events.
     /// </summary>
@@ -34,6 +35,10 @@ namespace EyesOfTheState.Level
 
         [Tooltip("Asset: ScriptableObjects/Events/PlayerFell.")]
         [SerializeField] private VoidEventChannel _playerFell;
+
+        [Tooltip("Optional. Asset: ScriptableObjects/Events/RespawnRequested. Raised by the pause menu's " +
+                 "\"Return To Last Checkpoint\" button.")]
+        [SerializeField] private VoidEventChannel _respawnRequested;
 
         [Header("Events: raises")]
         [Tooltip("Asset: ScriptableObjects/Events/RespawnStarted. The ScreenFader fades out on it.")]
@@ -66,12 +71,14 @@ namespace EyesOfTheState.Level
         {
             if (_playerCaught != null) _playerCaught.OnRaised += StartRespawn;
             if (_playerFell != null) _playerFell.OnRaised += StartRespawn;
+            if (_respawnRequested != null) _respawnRequested.OnRaised += StartRespawn;
         }
 
         private void OnDisable()
         {
             if (_playerCaught != null) _playerCaught.OnRaised -= StartRespawn;
             if (_playerFell != null) _playerFell.OnRaised -= StartRespawn;
+            if (_respawnRequested != null) _respawnRequested.OnRaised -= StartRespawn;
 
             if (_routine != null)
             {
