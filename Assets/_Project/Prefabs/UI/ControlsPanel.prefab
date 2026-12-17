@@ -179,7 +179,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Move                     A / D  or  \u2190 / \u2192\nRun                      hold Left Shift\nJump                     Space\nCrouch                   hold Left Ctrl\nInteract / push / hide   E\nPlay violin              hold F\nPause                    Esc\n\nKarl cannot fight. Stay unseen, use the\nenvironment and your violin to get past the guards."
+  m_text: "<line-height=130%>Move<pos=48%><mark=#FFFFFF33> A </mark> <mark=#FFFFFF33> D </mark> \nRun<pos=48%><mark=#FFFFFF33>Left Shift </mark>\nJump<pos=48%><mark=#FFFFFF33>Space </mark>\nCrouch<pos=48%><mark=#FFFFFF33>Left Ctrl </mark>\nInteract / push / hide<pos=48%><mark=#FFFFFF33>E </mark>\nPlay violin<pos=48%><mark=#FFFFFF33>F </mark>\nPause<pos=48%><mark=#FFFFFF33>Esc </mark></line-height>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -206,8 +206,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 44
+  m_fontSizeBase: 44
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -400,6 +400,7 @@ GameObject:
   - component: {fileID: 2160218598898122558}
   - component: {fileID: 5889881725543644304}
   - component: {fileID: 1224772613587136715}
+  - component: {fileID: 400310704167741774}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -545,7 +546,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 3
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 0.8509804, b: 0.65882355, a: 1}
@@ -570,3 +571,25 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!95 &400310704167741774
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7850900707911343076}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c135d229a298c194791a439cc5cc4f71, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
