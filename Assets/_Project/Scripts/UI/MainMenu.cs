@@ -50,7 +50,8 @@ namespace EyesOfTheState.UI
             MenuSelection.KeepSelected(_controlsPanel.activeSelf ? _controlsFirstSelected : _mainFirstSelected);
         }
 
-        public void StartGame() => _flow.LoadFirstLevel();
+        /// <summary>Start: opens the level map, where the player picks a level.</summary>
+        public void StartGame() => _flow.LoadMap();
 
         public void ShowControls()
         {
