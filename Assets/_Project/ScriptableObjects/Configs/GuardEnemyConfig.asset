@@ -12,10 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e1ca69e4142e2046b043a4625629586, type: 3}
   m_Name: GuardEnemyConfig
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Enemies.EnemyConfig
-  _walkSpeed: 1.8
+  _walkSpeed: 1.4
   _acceleration: 20
+  _chaseSpeed: 4.5
   _waypointWaitTime: 1.5
   _arriveDistance: 0.1
+  _viewDistance: 6
+  _viewAngle: 70
+  _verticalTolerance: 1.2
+  _nearFillRate: 2
+  _farFillRate: 0.4
+  _drainRate: 0.25
+  _suspiciousThreshold: 0.25
+  _alertedExitThreshold: 0.6
+  _loseSightTime: 0.5
+  _searchDuration: 4
+  _lookAroundInterval: 1
+  _hearingSensitivity: 1
+  _investigateDuration: 3
   _ledgeCheckAhead: 0.25
   _ledgeCheckDepth: 0.6
   _wallCheckDistance: 0.2
