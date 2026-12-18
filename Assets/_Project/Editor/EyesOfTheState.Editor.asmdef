@@ -2,7 +2,8 @@
     "name": "EyesOfTheState.Editor",
     "rootNamespace": "EyesOfTheState.Editor",
     "references": [
-        "EyesOfTheState.Runtime"
+        "EyesOfTheState.Runtime",
+        "Unity.2D.Tilemap.Extras"
     ],
     "includePlatforms": [
         "Editor"
