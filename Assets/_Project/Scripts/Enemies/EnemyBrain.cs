@@ -62,6 +62,11 @@ namespace EyesOfTheState.Enemies
 
         public bool IsChasing => CurrentState == ChaseState;
 
+        /// <summary>True while standing and looking left and right at the end of a Search or Investigate (animation).</summary>
+        public bool IsLookingAround =>
+            (CurrentState == SearchState && SearchState.IsLookingAround) ||
+            (CurrentState == InvestigateState && InvestigateState.IsLookingAround);
+
         private void Awake()
         {
             Motor = GetComponent<EnemyMotor>();

@@ -284,6 +284,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Enemies.EnemyAnimator
   _motor: {fileID: 3279939597151292902}
+  _brain: {fileID: 5696917883438579173}
   _spriteFacesRight: 1
 --- !u!95 &453741907783749032
 Animator:

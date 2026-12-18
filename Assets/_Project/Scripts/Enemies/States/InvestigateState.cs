@@ -23,6 +23,10 @@ namespace EyesOfTheState.Enemies.States
         /// <summary>Where the guard is going to look (for gizmos/debugging).</summary>
         public float TargetX => _targetX;
 
+        /// <summary>True once the guard has reached the noise and is looking left and right (look-around animation).
+        /// False while he stops to stare at Karl.</summary>
+        public bool IsLookingAround => _hasArrived && _brain.AlertLevel == AlertLevel.Unaware;
+
         /// <summary>Go and check this spot. Called before entering, and again if another noise is heard.</summary>
         public void SetTarget(Vector2 position)
         {

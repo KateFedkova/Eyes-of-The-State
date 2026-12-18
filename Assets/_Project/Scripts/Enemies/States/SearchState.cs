@@ -22,6 +22,9 @@ namespace EyesOfTheState.Enemies.States
         /// <summary>Where the guard is searching (for gizmos/debugging).</summary>
         public float TargetX => _targetX;
 
+        /// <summary>True once the guard has reached the spot and is looking left and right (look-around animation).</summary>
+        public bool IsLookingAround => _hasArrived;
+
         public void Enter()
         {
             _targetX = _brain.Vision.LastSeenPosition.x;
