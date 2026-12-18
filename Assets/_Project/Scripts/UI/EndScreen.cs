@@ -7,7 +7,7 @@ namespace EyesOfTheState.UI
 {
     /// <summary>
     /// "You escaped" screen. Opens on <c>LevelCompleted</c> (raised by a LevelExit): time stops so no guard can
-    /// catch Karl afterwards, input switches Gameplay → UI. Buttons: Play Again, Main Menu.
+    /// catch Karl afterwards, input switches Gameplay → UI. Buttons: Play Again, Return to Map, Main Menu.
     /// With a <see cref="PauseBackgroundBlur"/> assigned, the frozen level is blurred behind the panel first.
     /// </summary>
     [DisallowMultipleComponent]
@@ -73,6 +73,8 @@ namespace EyesOfTheState.UI
         public void PlayAgain() => _flow.ReloadCurrentScene();
 
         public void BackToMenu() => _flow.LoadMainMenu();
+
+        public void ReturnToMap() => _flow.LoadMap();
 
         private void Show()
         {

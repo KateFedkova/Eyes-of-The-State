@@ -130,6 +130,8 @@ namespace EyesOfTheState.UI
 
         public void QuitToMenu() => _flow.LoadMainMenu();
 
+        public void ReturnToMap() => _flow.LoadMap();
+
         public void ShowControls()
         {
             _pausePanel.SetActive(false);
