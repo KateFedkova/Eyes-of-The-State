@@ -592,6 +592,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5097646230203392616, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
   m_PrefabInstance: {fileID: 137491781}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &137491783 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5696917883438579173, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
+  m_PrefabInstance: {fileID: 137491781}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40b777aa835a57d47ba58bfae2b216bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Enemies.EnemyBrain
 --- !u!1 &156862572
 GameObject:
   m_ObjectHideFlags: 0
@@ -880,6 +891,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5097646230203392616, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
   m_PrefabInstance: {fileID: 194299972}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &194299974 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5696917883438579173, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
+  m_PrefabInstance: {fileID: 194299972}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40b777aa835a57d47ba58bfae2b216bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Enemies.EnemyBrain
 --- !u!1001 &214625919
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -894,11 +916,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1011849862044577039, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 188
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1011849862044577039, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1011849862044577039, guid: cc39360432943bf459ead49e0f90b1ba, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1990,7 +2012,7 @@ Transform:
   m_GameObject: {fileID: 508967214}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 188, y: 5, z: -10}
+  m_LocalPosition: {x: 1, y: 1, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2298,7 +2320,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 188, y: 5, z: -10}
+  m_LocalPosition: {x: 0.9999924, y: 2.2187529, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2941,6 +2963,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5097646230203392616, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
   m_PrefabInstance: {fileID: 664474725}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &664474727 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5696917883438579173, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
+  m_PrefabInstance: {fileID: 664474725}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40b777aa835a57d47ba58bfae2b216bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Enemies.EnemyBrain
 --- !u!1 &728631650
 GameObject:
   m_ObjectHideFlags: 0
@@ -3045,6 +3078,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5097646230203392616, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
   m_PrefabInstance: {fileID: 757155393}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &757155395 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5696917883438579173, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
+  m_PrefabInstance: {fileID: 757155393}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40b777aa835a57d47ba58bfae2b216bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Enemies.EnemyBrain
 --- !u!1001 &759212168
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5916,6 +5960,63 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1613477983
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1613477984}
+  - component: {fileID: 1613477985}
+  m_Layer: 0
+  m_Name: LevelMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1613477984
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1613477983}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 216.3006, y: 4.7731, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1909005685}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1613477985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1613477983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac3e5f34232ed347b839bffe62cf6d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Audio.MusicController
+  _config: {fileID: 11400000, guid: 8d0bda7ff7b5e1942b05f57ea3104cab, type: 2}
+  _alertLevelChanged: {fileID: 11400000, guid: 831c5f2fc5d712e488eef2bbdf09fb74, type: 2}
+  _guards:
+  - {fileID: 2056796054}
+  - {fileID: 757155395}
+  - {fileID: 137491783}
+  - {fileID: 664474727}
+  - {fileID: 194299974}
+  _calm: {fileID: 1909005686}
+  _suspicious: {fileID: 0}
+  _alert: {fileID: 0}
+  _debugLog: 0
 --- !u!1 &1615722040
 GameObject:
   m_ObjectHideFlags: 0
@@ -14783,6 +14884,135 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 334998400455375739, guid: 2e9e6778a81721e46a84c749025f054d, type: 3}
   m_PrefabInstance: {fileID: 1864761620}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1909005684
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1909005685}
+  - component: {fileID: 1909005686}
+  m_Layer: 0
+  m_Name: Layer_Calm
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1909005685
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1909005684}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1613477984}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1909005686
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1909005684}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -5819229232916528824, guid: 35628d843caaca049bf5cee4017ff439, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: f36f323d12648b34484a83bc9b7f712e, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1927912180
 GameObject:
   m_ObjectHideFlags: 0
@@ -15959,6 +16189,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5097646230203392616, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
   m_PrefabInstance: {fileID: 2056796052}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2056796054 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5696917883438579173, guid: 51463aeb4d337a244a23afb3674bb08e, type: 3}
+  m_PrefabInstance: {fileID: 2056796052}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40b777aa835a57d47ba58bfae2b216bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Enemies.EnemyBrain
 --- !u!1 &2074955704
 GameObject:
   m_ObjectHideFlags: 0
@@ -16335,3 +16576,4 @@ SceneRoots:
   - {fileID: 369496055}
   - {fileID: 1816997502}
   - {fileID: 307384796}
+  - {fileID: 1613477984}
