@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65745e7b68e5cf944942777bd7101985, type: 3}
+  m_Name: SB_Karl_Land
+  m_EditorClassIdentifier: EyesOfTheState.Runtime::EyesOfTheState.Audio.SoundBank
+  _clips:
+  - {fileID: 8300000, guid: 622f42e8d781b8a44b119174e4ed9708, type: 3}
+  - {fileID: 8300000, guid: 18524d7f295d11b40a2b7bd3d9ef3561, type: 3}
+  _volumeRange: {x: 0.9, y: 1}
+  _pitchRange: {x: 0.85, y: 0.85}
